@@ -4,7 +4,7 @@
   "bg": "#ffffff",
   "fit": "contain",
   "mode": "hourly",
-  "note": "Main mascot video sent by Oliver: mascot/olymuse.mp4. Hourly states load compressed copies from mascot/states/*.json so GitHub Pages serves them without binary uploads.",
+  "note": "Weekly Olymuse mascot video generated 2026-12-26; hourly states from mascot/states/*.json, click cycles versions. Cron wordpress-mascot-weekly creates a fresh video every Sunday.",
   "items": [
     {
       "state": "coffee",
@@ -14,7 +14,7 @@
       ],
       "src": "mascot/states/coffee.json",
       "file": "mascot/olymuse-coffee.mp4",
-      "alt": "Olymuse waking up with coffee",
+      "alt": "Olymuse sipping coffee",
       "bg": "#ffffff",
       "fit": "contain"
     },
@@ -26,7 +26,7 @@
       ],
       "src": "mascot/states/design.json",
       "file": "mascot/olymuse-design.mp4",
-      "alt": "Olymuse making something",
+      "alt": "Olymuse designing with a pencil",
       "bg": "#ffffff",
       "fit": "contain"
     },
@@ -38,7 +38,7 @@
       ],
       "src": "mascot/states/code.json",
       "file": "mascot/olymuse-code.mp4",
-      "alt": "Olymuse working at a laptop",
+      "alt": "Olymuse coding at a laptop",
       "bg": "#ffffff",
       "fit": "contain"
     },
@@ -50,7 +50,7 @@
       ],
       "src": "mascot/states/research.json",
       "file": "mascot/olymuse-research.mp4",
-      "alt": "Olymuse, the main mascot",
+      "alt": "Olymuse researching with tiny books",
       "bg": "#ffffff",
       "fit": "contain"
     },
@@ -62,7 +62,7 @@
       ],
       "src": "mascot/states/sleep.json",
       "file": "mascot/olymuse-sleep.mp4",
-      "alt": "Olymuse resting at night",
+      "alt": "Olymuse sleepy yawn at night",
       "bg": "#ffffff",
       "fit": "contain"
     }
