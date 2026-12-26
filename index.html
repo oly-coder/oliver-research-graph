@@ -116,7 +116,7 @@
 <body>
 <canvas id="graph" aria-label="Research knowledge graph"></canvas>
 <header>
-  <h1>Oliver's Research Graph</h1>
+  <h1 id="graphTitle">Oliver's Research Graph</h1>
   <p id="counters">Loading…</p>
 </header>
 
@@ -250,7 +250,7 @@
   function updateCounters() {
     const vis = state.nodes.filter(nodeVisible);
     const mentions = vis.reduce((sum, n) => sum + n.mentions, 0);
-    counters.textContent = vis.length + " keywords · " + mentions + " mentions";
+    counters.textContent = vis.length + (dataset === "tools" ? " tools · " : " keywords · ") + mentions + (dataset === "tools" ? " priority" : " mentions");
   }
 
   function radiusOf(n) {
@@ -627,11 +627,23 @@
     document.getElementById("closeDrawer").addEventListener("click", closeDrawer);
   }
 
+  const datasetParam = new URLSearchParams(window.location.search).get("dataset");
+  const dataset = datasetParam && /^[a-z0-9-]+$/i.test(datasetParam) ? datasetParam : "";
+  const datasetTitles = { tools: "Tools that I use" };
+  const graphTitle = dataset ? (datasetTitles[dataset] || dataset) : "Oliver's Research Graph";
+  document.title = graphTitle;
+  document.getElementById("graphTitle").textContent = graphTitle;
+  if (dataset === "tools") {
+    document.getElementById("search").placeholder = "Find a tool";
+    document.getElementById("graph").setAttribute("aria-label", "Tools that I use graph");
+  }
+
   async function load() {
     const opts = { cache: "no-store" };
+    const prefix = dataset ? "./data/" + dataset + "-" : "./data/";
     const [nodesRaw, edgesRaw] = await Promise.all([
-      d3.csv("./data/nodes.csv", opts),
-      d3.csv("./data/edges.csv", opts)
+      d3.csv(prefix + "nodes.csv", opts),
+      d3.csv(prefix + "edges.csv", opts)
     ]);
     state.nodes = nodesRaw.map((r) => ({
       id: String(r.id || "").trim(),
@@ -673,7 +685,7 @@
   resize();
   load().catch((err) => {
     errorBox.style.display = "grid";
-    errorBox.textContent = "Could not load graph data. Serve this folder over HTTP so ./data/nodes.csv and ./data/edges.csv can be fetched.";
+    errorBox.textContent = "Could not load graph data. Serve this folder over HTTP so the dataset CSV files in ./data/ can be fetched.";
     console.error(err);
   });
 })();
