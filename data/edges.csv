@@ -1,49 +1,87 @@
 source,target,domain,weight
-urbanism,wayfinding,Urbanism,6
-urbanism,public-space,Urbanism,5
-urbanism,walkability,Urbanism,4
-urbanism,transit,Urbanism,4
-urbanism,housing,Urbanism,3
-public-space,placemaking,Urbanism,4
-public-space,walkability,Urbanism,3
-wayfinding,transit,Urbanism,3
-walkability,transit,Urbanism,2
-placemaking,housing,Urbanism,1
-history,colonial-saigon,History,6
-history,memory,History,5
-history,heritage,History,4
-history,archives,History,3
-history,migration,History,3
-colonial-saigon,heritage,History,4
-colonial-saigon,memory,History,3
-memory,heritage,History,2
-archives,memory,History,2
-migration,colonial-saigon,History,2
-design,typography,Design,6
-design,branding,Design,5
-design,editorial-design,Design,4
-design,information-design,Design,5
-design,print,Design,3
-typography,editorial-design,Design,4
-typography,branding,Design,3
-editorial-design,print,Design,3
-information-design,print,Design,2
-branding,print,Design,2
-technology,data-visualization,Technology,4
-technology,mapping,Technology,3
-technology,interactive-media,Technology,4
-technology,gis,Technology,2
-data-visualization,mapping,Technology,4
-mapping,gis,Technology,4
-interactive-media,data-visualization,Technology,3
-digital-archives,technology,Technology,2
-wayfinding,information-design,Cross-domain,5
-wayfinding,mapping,Cross-domain,4
-information-design,data-visualization,Cross-domain,4
-urbanism,history,Cross-domain,3
-heritage,urbanism,Cross-domain,3
-colonial-saigon,mapping,Cross-domain,2
-archives,digital-archives,Cross-domain,3
-design,urbanism,Cross-domain,2
-public-space,design,Cross-domain,2
-interactive-media,wayfinding,Cross-domain,3
+"french-language","videography-photography","Cross-domain",14
+"grammar-style","history-colonial","Cross-domain",11
+"cursor-web","french-language","French & AI Tools",10
+"architecture","grammar-style","Cross-domain",14
+"ensa-sorbonne","wayfinding-3d-maps","Architecture & Urbanism",3
+"3d-modeling-rhino","design-drawing","Architecture & Urbanism",5
+"design","urbanism","Cross-domain",13
+"ai-automation","design","Cross-domain",12
+"design","history-colonial","Cross-domain",15
+"history-colonial","journalism-writing","History, Society & Journalism",5
+"ai-automation","dalf-delf-tcf","French & AI Tools",13
+"history-colonial","society-politics","History, Society & Journalism",16
+"architecture","urbanism","Architecture & Urbanism",14
+"branding-print","videography-photography","Design & Visual",4
+"ai-automation","society-politics","Cross-domain",8
+"architecture","cursor-web","Cross-domain",9
+"urbanism","wayfinding-3d-maps","Architecture & Urbanism",6
+"architecture","literature-sartre","Cross-domain",8
+"society-politics","videography-photography","Cross-domain",9
+"architecture","history-colonial","Cross-domain",22
+"3d-modeling-rhino","architecture","Architecture & Urbanism",13
+"architecture","french-language","Cross-domain",38
+"3d-modeling-rhino","french-language","Cross-domain",8
+"event-spatial-design","videography-photography","Design & Visual",3
+"history-colonial","urbanism","Cross-domain",9
+"grammar-style","journalism-writing","Cross-domain",8
+"architecture","ensa-sorbonne","Architecture & Urbanism",18
+"ai-automation","videography-photography","Cross-domain",11
+"ai-automation","cursor-web","French & AI Tools",9
+"design","wayfinding-3d-maps","Cross-domain",28
+"journalism-writing","literature-sartre","History, Society & Journalism",2
+"architecture","design-drawing","Architecture & Urbanism",9
+"3d-modeling-rhino","videography-photography","Cross-domain",8
+"dalf-delf-tcf","ensa-sorbonne","Cross-domain",12
+"design","society-politics","Cross-domain",24
+"ensa-sorbonne","urbanism","Architecture & Urbanism",8
+"videography-photography","wayfinding-3d-maps","Cross-domain",12
+"journalism-writing","society-politics","History, Society & Journalism",8
+"dalf-delf-tcf","society-politics","Cross-domain",14
+"design","videography-photography","Design & Visual",15
+"ensa-sorbonne","french-language","Cross-domain",16
+"society-politics","urbanism","Cross-domain",12
+"dalf-delf-tcf","literature-sartre","Cross-domain",8
+"dalf-delf-tcf","grammar-style","French & AI Tools",33
+"grammar-style","society-politics","Cross-domain",9
+"3d-modeling-rhino","ensa-sorbonne","Architecture & Urbanism",7
+"event-spatial-design","wayfinding-3d-maps","Cross-domain",8
+"ensa-sorbonne","society-politics","Cross-domain",14
+"architecture","journalism-writing","Cross-domain",9
+"ai-automation","grammar-style","French & AI Tools",8
+"cursor-web","grammar-style","French & AI Tools",2
+"french-language","literature-sartre","Cross-domain",15
+"architecture","dalf-delf-tcf","Cross-domain",23
+"design-drawing","ensa-sorbonne","Architecture & Urbanism",4
+"society-politics","wayfinding-3d-maps","Cross-domain",16
+"french-language","grammar-style","French & AI Tools",35
+"ensa-sorbonne","history-colonial","Cross-domain",11
+"3d-modeling-rhino","design","Cross-domain",12
+"branding-print","event-spatial-design","Design & Visual",15
+"3d-modeling-rhino","wayfinding-3d-maps","Architecture & Urbanism",9
+"dalf-delf-tcf","design","Cross-domain",12
+"architecture","videography-photography","Cross-domain",14
+"ai-automation","architecture","Cross-domain",15
+"ai-automation","french-language","French & AI Tools",20
+"branding-print","wayfinding-3d-maps","Cross-domain",10
+"ai-automation","history-colonial","Cross-domain",8
+"cursor-web","dalf-delf-tcf","French & AI Tools",3
+"branding-print","design","Design & Visual",24
+"3d-modeling-rhino","urbanism","Architecture & Urbanism",5
+"architecture","design","Cross-domain",24
+"design","french-language","Cross-domain",17
+"design-drawing","urbanism","Architecture & Urbanism",4
+"french-language","journalism-writing","Cross-domain",12
+"literature-sartre","society-politics","History, Society & Journalism",7
+"design","ensa-sorbonne","Cross-domain",10
+"french-language","society-politics","Cross-domain",26
+"architecture","wayfinding-3d-maps","Architecture & Urbanism",10
+"french-language","urbanism","Cross-domain",10
+"dalf-delf-tcf","french-language","French & AI Tools",46
+"ai-automation","wayfinding-3d-maps","Cross-domain",10
+"french-language","history-colonial","Cross-domain",25
+"history-colonial","literature-sartre","History, Society & Journalism",7
+"dalf-delf-tcf","history-colonial","Cross-domain",19
+"cursor-web","society-politics","Cross-domain",8
+"design","event-spatial-design","Design & Visual",21
+"architecture","society-politics","Cross-domain",21
