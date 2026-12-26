@@ -1,1 +1,79 @@
-<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Skills — keeping rhythm / dropped</title><style>body{margin:0;font-family:Figtree,system-ui,sans-serif;background:#fff;color:#111;padding:18px}h1{font-size:22px;margin:0 0 4px}.sub{color:#6b7280;font-size:13px;margin-bottom:14px}h2{font-size:14px;text-transform:uppercase;letter-spacing:.06em;margin:18px 0 8px}.grid{display:flex;flex-wrap:wrap;gap:8px}.chip{border:1px solid #111;border-radius:999px;padding:7px 12px;font-size:13px;background:#ffff99}.paused .chip{background:#fff;border-color:#d1d5db;color:#6b7280}.dropped .chip{background:#f3f4f6;border-color:#e5e7eb;color:#9ca3af;text-decoration:line-through}.meta{font-size:11px;color:#6b7280}</style><h1>Skills that I keep — and dropped</h1><div class="sub">Chưa có log streak ngày-qua-ngày nên chưa hiện số ngày. Click chip xem ghi chú.</div><div id="app">Loading…</div><script>fetch("skills.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{const groups={active:"Đang giữ nhịp",paused:"Tạm nghỉ",dropped:"Bị rụng lại"};document.getElementById("app").innerHTML=Object.entries(groups).map(([k,label])=>`<section class="${k}"><h2>${label}</h2><div class="grid">${d.skills.filter(s=>s.status===k).map(s=>`<button class="chip" title="${s.note.replaceAll('"',"&quot;")}">${s.name} <span class="meta">${s.last_active_at?"· "+s.last_active_at:""}</span></button>`).join("")}</div></section>`).join("")})</script></html>
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skills — keeping rhythm / dropped</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Figtree,system-ui,sans-serif;background:#fff;color:#111;padding:18px}
+h1{font-size:22px;margin:0 0 4px}
+.sub{color:#6b7280;font-size:13px;margin-bottom:12px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:#374151;margin-bottom:6px}
+.legend i{display:inline-block;width:22px;height:10px;vertical-align:-1px;margin-right:5px;border:1px solid #111}
+.legend .lg-streak{background:#111}
+.legend .lg-total{background:#ffff99}
+.legend .lg-none{background:repeating-linear-gradient(45deg,#f3f4f6 0 4px,#e5e7eb 4px 8px);border-color:#d1d5db}
+h2{font-size:14px;text-transform:uppercase;letter-spacing:.06em;margin:20px 0 4px;display:flex;align-items:baseline;gap:8px}
+h2 .count{font-size:12px;color:#6b7280;letter-spacing:0;text-transform:none}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;align-self:center}
+.active .dot{background:#111}
+.paused .dot{background:#fff;border:2px solid #9ca3af}
+.dropped .dot{background:#d1d5db}
+.row{display:grid;grid-template-columns:minmax(150px,220px) 1fr 118px;gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid #f3f4f6;cursor:pointer;background:none;border-left:0;border-right:0;border-top:0;width:100%;text-align:left;font-family:inherit;color:#111}
+.row:hover{background:#fffff0}
+.name{font-weight:700;font-size:14px;line-height:1.25}
+.meta{font-size:11px;color:#6b7280;font-weight:400;display:block;margin-top:2px}
+.track{position:relative;height:18px;background:#f3f4f6;border:1px solid #e5e7eb}
+.bar-total{position:absolute;inset:0 auto 0 0;background:#ffff99;border-right:2px solid #111;min-width:3px}
+.bar-streak{position:absolute;inset:0 auto 0 0;background:#111;min-width:3px}
+.paused .bar-total{background:#e5e7eb;border-right-color:#6b7280}
+.paused .bar-streak{background:#6b7280}
+.dropped .track{background:repeating-linear-gradient(45deg,#f9fafb 0 5px,#f3f4f6 5px 10px)}
+.dropped .name{color:#9ca3af;text-decoration:line-through}
+.nums{font-size:12px;color:#374151;text-align:right;white-space:nowrap}
+.nums b{font-size:17px;color:#111}
+.nums .sep{color:#d1d5db;margin:0 3px}
+.scale{display:flex;justify-content:space-between;font-size:10px;color:#9ca3af;margin:2px 130px 0 232px}
+#note{margin-top:16px;font-size:13px;color:#374151;border-left:3px solid #111;padding:6px 10px;display:none;background:#ffff99}
+@media(max-width:640px){
+  body{padding:14px}
+  .row{grid-template-columns:1fr 96px;grid-template-areas:"name nums" "track track";row-gap:5px}
+  .name-wrap{grid-area:name}.track{grid-area:track}.nums{grid-area:nums}
+  .scale{margin:2px 0 0}
+}
+</style>
+<h1>Skills that I keep — and dropped</h1>
+<div class="sub">Streak + total active days from Todoist completed tasks, 26/9–26/12/2026. Sorted by total days. Click a row for its note.</div>
+<div class="legend">
+  <span><i class="lg-streak"></i>Streak — consecutive days to last done</span>
+  <span><i class="lg-total"></i>Total — days with a done task</span>
+  <span><i class="lg-none"></i>No Todoist data</span>
+</div>
+<div id="app">Loading…</div>
+<div id="note"></div>
+<script>
+fetch("skills.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{
+  const groups={active:"Đang giữ nhịp · Keeping rhythm",paused:"Tạm nghỉ · Paused",dropped:"Bị rụng lại · Dropped"};
+  const esc=s=>String(s??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll('"',"&quot;");
+  const max=Math.max(...d.skills.map(s=>s.total_days||0),1);
+  const pct=v=>Math.max(v/max*100,v>0?1.5:0).toFixed(1)+"%";
+  document.getElementById("app").innerHTML=Object.entries(groups).map(([k,label])=>{
+    const items=d.skills.filter(s=>s.status===k).sort((a,b)=>(b.total_days??-1)-(a.total_days??-1)||(b.streak_days??-1)-(a.streak_days??-1));
+    const rows=items.map(s=>{
+      const has=s.streak_days!=null&&s.total_days!=null;
+      const bars=has?`<div class="bar-total" style="width:${pct(s.total_days)}"></div><div class="bar-streak" style="width:${pct(s.streak_days)}"></div>`:"";
+      const nums=has?`<b>${s.streak_days}d</b> streak<span class="sep">|</span><b>${s.total_days}d</b> total`:`<b>—</b> streak<span class="sep">|</span><b>—</b> total`;
+      return `<button class="row" data-note="${esc(s.name)} — ${esc(s.note)}">
+        <span class="name-wrap"><span class="name">${esc(s.name)}</span><span class="meta">${esc(s.category)}${s.last_active_at?" · last "+esc(s.last_active_at):" · no recent activity"}${s.todoist_completed_tasks!=null?" · "+s.todoist_completed_tasks+" tasks":""}</span></span>
+        <span class="track" role="img" aria-label="${esc(s.name)}: ${has?s.streak_days+" day streak, "+s.total_days+" total days":"no streak data"}">${bars}</span>
+        <span class="nums">${nums}</span>
+      </button>`;
+    }).join("");
+    return `<section class="${k}"><h2><span class="dot"></span>${label}<span class="count">${items.length} skills</span></h2>${rows}<div class="scale"><span>0d</span><span>${Math.round(max/2)}d</span><span>${max}d total</span></div></section>`;
+  }).join("");
+  document.querySelectorAll(".row").forEach(c=>c.addEventListener("click",()=>{
+    const n=document.getElementById("note");n.textContent=c.dataset.note;n.style.display="block";
+  }));
+}).catch(e=>{document.getElementById("app").textContent="Could not load skills.json: "+e;});
+</script>
+</html>
