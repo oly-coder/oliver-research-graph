@@ -1,116 +1,127 @@
 {
  "version": "2026-12-27",
- "note": "No day-by-day streak log found; streak_days/total_days null until Oliver confirms. Dates from certificates, WordPress, journal and memory traces.",
+ "note": "Streak/total_days từ Todoist completed tasks 2026-09-26–2026-12-26 (561 tasks), distinct dates Asia/Singapore, streak = chuỗi liên tiếp kết thúc ngày done gần nhất.",
  "skills": [
   {
    "name": "French — DELF/DALF",
    "category": "Language",
    "started_at": "2025",
-   "last_active_at": "2026-12-26",
-   "streak_days": null,
-   "total_days": null,
+   "last_active_at": "2026-12-24",
+   "streak_days": 1,
+   "total_days": 26,
    "status": "active",
-   "note": "DELF B1 68/100, TCF-TP B1; đang DELF B2, mục tiêu DALF C1 17/7/2027. Chưa có log ngày nên streak để trống."
+   "note": "DELF B1 68/100, TCF-TP B1; đang DELF B2, mục tiêu DALF C1 17/7/2027. Chưa có log ngày nên streak để trống. Streak Todoist: 1 ngày liên tiếp tới 2026-12-24, 26 ngày có task done, 30 task (26/9–26/12/2026).",
+   "todoist_completed_tasks": 30
   },
   {
    "name": "Journal writing",
    "category": "Writing",
    "started_at": "2026-09-20",
-   "last_active_at": "2026-12-26",
-   "streak_days": null,
-   "total_days": null,
+   "last_active_at": "2026-12-23",
+   "streak_days": 2,
+   "total_days": 5,
    "status": "active",
-   "note": "29 journal tuần trên WordPress 20/9–21/12/2026."
+   "note": "29 journal tuần trên WordPress 20/9–21/12/2026. Streak Todoist: 2 ngày liên tiếp tới 2026-12-23, 5 ngày có task done, 5 task (26/9–26/12/2026).",
+   "todoist_completed_tasks": 5
   },
   {
    "name": "Sketch / Design Drawing",
    "category": "Architecture",
    "started_at": "2026-12-24",
-   "last_active_at": "2026-12-26",
-   "streak_days": null,
-   "total_days": null,
+   "last_active_at": "2026-12-04",
+   "streak_days": 1,
+   "total_days": 5,
    "status": "active",
-   "note": "Design Drawing tới cross-contour, deadline 2/3/2027."
+   "note": "Design Drawing tới cross-contour, deadline 2/3/2027. Streak Todoist: 1 ngày liên tiếp tới 2026-12-04, 5 ngày có task done, 5 task (26/9–26/12/2026).",
+   "todoist_completed_tasks": 5
   },
   {
    "name": "Rhino / 3D wayfinding",
    "category": "3D & Spatial",
    "started_at": null,
-   "last_active_at": "2026-12-26",
-   "streak_days": null,
-   "total_days": null,
+   "last_active_at": "2026-12-02",
+   "streak_days": 1,
+   "total_days": 6,
    "status": "active",
-   "note": "4 project 3D Maps; đang master 3D wayfinder."
+   "note": "4 project 3D Maps; đang master 3D wayfinder. Streak Todoist: 1 ngày liên tiếp tới 2026-12-02, 6 ngày có task done, 6 task (26/9–26/12/2026).",
+   "todoist_completed_tasks": 6
   },
   {
    "name": "Three.js / AI coding",
    "category": "Code",
    "started_at": null,
-   "last_active_at": "2026-12-26",
-   "streak_days": null,
-   "total_days": null,
+   "last_active_at": "2026-12-24",
+   "streak_days": 3,
+   "total_days": 4,
    "status": "active",
-   "note": "Research Graph, mascot, interactive WordPress."
+   "note": "Research Graph, mascot, interactive WordPress. Streak Todoist: 3 ngày liên tiếp tới 2026-12-24, 4 ngày có task done, 6 task (26/9–26/12/2026).",
+   "todoist_completed_tasks": 6
   },
   {
    "name": "Research & urban planning",
    "category": "Research",
    "started_at": null,
-   "last_active_at": "2026-12-26",
-   "streak_days": null,
-   "total_days": null,
+   "last_active_at": "2026-12-25",
+   "streak_days": 1,
+   "total_days": 10,
    "status": "active",
-   "note": "141 bài WordPress, graph 19 topics."
+   "note": "141 bài WordPress, graph 19 topics. Streak Todoist: 1 ngày liên tiếp tới 2026-12-25, 10 ngày có task done, 10 task (26/9–26/12/2026).",
+   "todoist_completed_tasks": 10
   },
   {
    "name": "Photography",
    "category": "Visual",
    "started_at": null,
-   "last_active_at": "2026-12-26",
-   "streak_days": null,
-   "total_days": null,
+   "last_active_at": "2026-12-23",
+   "streak_days": 2,
+   "total_days": 5,
    "status": "active",
-   "note": "Photographie sync hằng ngày, 17 hình có caption."
+   "note": "Photographie sync hằng ngày, 17 hình có caption. Streak Todoist: 2 ngày liên tiếp tới 2026-12-23, 5 ngày có task done, 7 task (26/9–26/12/2026).",
+   "todoist_completed_tasks": 7
   },
   {
    "name": "Swimming / gym",
    "category": "Health",
    "started_at": null,
    "last_active_at": "2026-12-26",
-   "streak_days": null,
-   "total_days": null,
+   "streak_days": 1,
+   "total_days": 34,
    "status": "active",
-   "note": "Bơi ếch, gym; chưa có log streak."
+   "note": "Bơi ếch, gym; chưa có log streak. Streak Todoist: 1 ngày liên tiếp tới 2026-12-26, 34 ngày có task done, 49 task (26/9–26/12/2026).",
+   "todoist_completed_tasks": 49
   },
   {
    "name": "Harvard Architectural Imagination",
    "category": "Architecture",
    "started_at": null,
-   "last_active_at": "2026-12-24",
-   "streak_days": null,
-   "total_days": null,
+   "last_active_at": "2026-12-25",
+   "streak_days": 1,
+   "total_days": 1,
    "status": "paused",
-   "note": "Chương 1, audit hết 25/12, quyết enroll lại 27/12."
+   "note": "Chương 1, audit hết 25/12, quyết enroll lại 27/12. Streak Todoist: 1 ngày liên tiếp tới 2026-12-25, 1 ngày có task done, 1 task (26/9–26/12/2026).",
+   "todoist_completed_tasks": 1
   },
   {
    "name": "QGIS",
    "category": "GIS",
    "started_at": null,
-   "last_active_at": "2026-12-18",
-   "streak_days": null,
-   "total_days": null,
+   "last_active_at": "2026-12-19",
+   "streak_days": 1,
+   "total_days": 1,
    "status": "paused",
-   "note": "Học nhẹ giai đoạn Singapore."
+   "note": "Học nhẹ giai đoạn Singapore. Streak Todoist: 1 ngày liên tiếp tới 2026-12-19, 1 ngày có task done, 1 task (26/9–26/12/2026).",
+   "todoist_completed_tasks": 1
   },
   {
    "name": "DaVinci Resolve",
    "category": "Motion",
    "started_at": null,
-   "last_active_at": "2026-12-27",
-   "streak_days": null,
-   "total_days": null,
+   "last_active_at": "2026-12-26",
+   "streak_days": 1,
+   "total_days": 3,
    "status": "paused",
-   "note": "Task Fairlight 27/12."
+   "note": "Task Fairlight 27/12. Streak Todoist: 1 ngày liên tiếp tới 2026-12-26, 3 ngày có task done, 3 task (26/9–26/12/2026).",
+   "todoist_completed_tasks": 3
   },
   {
    "name": "Chinese — HSK 3",
@@ -120,17 +131,19 @@
    "streak_days": null,
    "total_days": null,
    "status": "dropped",
-   "note": "HSK 3 năm 2017, chưa thấy luyện lại."
+   "note": "HSK 3 năm 2017, chưa thấy luyện lại. Todoist không có task done khớp.",
+   "todoist_completed_tasks": 0
   },
   {
    "name": "English — IELTS",
    "category": "Language",
    "started_at": "2017",
-   "last_active_at": null,
-   "streak_days": null,
-   "total_days": null,
+   "last_active_at": "2026-12-25",
+   "streak_days": 1,
+   "total_days": 1,
    "status": "paused",
-   "note": "IELTS 2017, dùng hằng ngày nhưng không luyện thi."
+   "note": "IELTS 2017, dùng hằng ngày nhưng không luyện thi. Streak Todoist: 1 ngày liên tiếp tới 2026-12-25, 1 ngày có task done, 1 task (26/9–26/12/2026).",
+   "todoist_completed_tasks": 1
   },
   {
    "name": "Cinema 4D / Redshift",
@@ -140,17 +153,19 @@
    "streak_days": null,
    "total_days": null,
    "status": "dropped",
-   "note": "Dùng ở TTI 2022–2023, nay chuyển Rhino/Three.js."
+   "note": "Dùng ở TTI 2022–2023, nay chuyển Rhino/Three.js. Todoist không có task done khớp.",
+   "todoist_completed_tasks": 0
   },
   {
    "name": "Funkystyle / croissant",
    "category": "Craft",
    "started_at": null,
-   "last_active_at": null,
-   "streak_days": null,
-   "total_days": null,
+   "last_active_at": "2026-12-08",
+   "streak_days": 1,
+   "total_days": 3,
    "status": "paused",
-   "note": "Kế hoạch giai đoạn Việt Nam 2027–2028, chưa bắt đầu."
+   "note": "Kế hoạch giai đoạn Việt Nam 2027–2028, chưa bắt đầu. Streak Todoist: 1 ngày liên tiếp tới 2026-12-08, 3 ngày có task done, 3 task (26/9–26/12/2026).",
+   "todoist_completed_tasks": 3
   }
  ]
 }
