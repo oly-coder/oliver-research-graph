@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Salut, I'm Oliver. — Métamorphose</title>
+  <meta name="description" content="Oliver Huynh — Vietnamese designer and writer in Singapore. Interactive Métamorphose hero.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23000'/%3E%3Crect x='6' y='6' width='4' height='4' fill='%23ffff99'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #000000;
+      --ink: #ffffff;
+      --ink-2: #d4d4d4;
+      --muted: #a3a3a3;
+      --muted-2: #6b7280;
+      --accent: #ffff99;
+      --line: #262626;
+      --line-2: #333333;
+      --font: "Figtree", system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; border-radius: 0; }
+
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font);
+      overflow: hidden;
+      color-scheme: dark;
+    }
+
+    body {
+      min-height: 100%;
+    }
+
+    ::selection { background: var(--accent); color: #000000; }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(280px, 0.92fr) minmax(260px, 1.08fr);
+      width: 100%;
+      height: 100%;
+      background: var(--bg);
+    }
+
+    .copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-width: 0;
+      padding: 22px 28px 20px 32px;
+      border-right: 1px solid var(--line);
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(28px, 4.2vw, 46px);
+      font-weight: 300;
+      letter-spacing: -0.045em;
+      line-height: 0.96;
+      color: var(--ink);
+    }
+
+    .identity {
+      margin: 10px 0 0;
+      font-size: 13px;
+      font-weight: 400;
+      line-height: 1.4;
+      color: var(--ink-2);
+    }
+
+    .stages {
+      display: grid;
+      gap: 0;
+      margin: 16px 0 0;
+      padding: 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .stage {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 10px;
+      width: 100%;
+      margin: 0;
+      padding: 8px 8px 8px 0;
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+      appearance: none;
+    }
+
+    .stage:hover .stage-name,
+    .stage:focus-visible .stage-name { color: var(--ink); }
+
+    .stage:focus { outline: none; }
+    .stage:focus-visible {
+      outline: 1px solid var(--accent);
+      outline-offset: -1px;
+    }
+
+    .stage-num {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--muted-2);
+      padding-top: 2px;
+    }
+
+    .stage-body { min-width: 0; }
+
+    .stage-name {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 6px 8px;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: var(--muted);
+      line-height: 1.2;
+    }
+
+    .stage-name em {
+      font-style: normal;
+      font-weight: 400;
+      color: var(--muted-2);
+    }
+
+    .stage-line {
+      display: block;
+      margin-top: 2px;
+      font-size: 11px;
+      font-weight: 400;
+      line-height: 1.35;
+      color: var(--muted-2);
+    }
+
+    .badge {
+      display: none;
+      padding: 1px 6px;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #000000;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      line-height: 1.4;
+      white-space: nowrap;
+    }
+
+    .stage.is-active .stage-num,
+    .stage.is-preview .stage-num { color: var(--accent); }
+
+    .stage.is-active .stage-name,
+    .stage.is-preview .stage-name { color: var(--ink); }
+
+    .stage.is-active .stage-line { color: var(--muted); }
+
+    .stage.is-active .badge { display: inline-block; }
+
+    .stage.is-active {
+      background: linear-gradient(90deg, rgba(255, 255, 153, 0.06), transparent 72%);
+    }
+
+    .visual {
+      position: relative;
+      min-width: 0;
+      min-height: 0;
+      background: var(--bg);
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+      touch-action: manipulation;
+    }
+
+    .caption {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      pointer-events: none;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted-2);
+    }
+
+    .caption strong {
+      font-weight: 500;
+      color: var(--accent);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (max-width: 820px) {
+      .hero {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto minmax(220px, 1fr);
+      }
+
+      .copy {
+        justify-content: flex-start;
+        padding: 16px 16px 10px;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      h1 { font-size: 32px; }
+      .identity { font-size: 12px; margin-top: 8px; }
+      .stages { margin-top: 12px; }
+      .stage { padding: 6px 6px 6px 0; }
+      .stage-name { font-size: 13px; }
+      .stage-line { font-size: 10px; }
+      .caption { left: 12px; right: 12px; bottom: 8px; }
+    }
+
+    @media (max-height: 560px) and (min-width: 821px) {
+      .copy { padding: 16px 22px 14px 24px; }
+      h1 { font-size: 36px; }
+      .stages { margin-top: 12px; }
+      .stage { padding: 6px 6px 6px 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      canvas { cursor: pointer; }
+    }
+  </style>
+</head>
+<body>
+  <main class="hero">
+    <section class="copy" aria-labelledby="hero-title">
+      <p class="eyebrow">Vietnamese diaspora · Singapore</p>
+      <h1 id="hero-title">Salut, I'm Oliver.</h1>
+      <p class="identity">Oliver Huynh — Vietnamese designer &amp; writer in Singapore.</p>
+
+      <div class="stages" role="tablist" aria-label="Métamorphose stages">
+        <button class="stage" type="button" role="tab" id="stage-0" aria-controls="morph-canvas" aria-selected="false" data-stage="0">
+          <span class="stage-num">01</span>
+          <span class="stage-body">
+            <span class="stage-name">L’œuf <em>(Trứng)</em></span>
+            <span class="stage-line">Quiet beginnings — observing, collecting, questioning.</span>
+          </span>
+        </button>
+        <button class="stage" type="button" role="tab" id="stage-1" aria-controls="morph-canvas" aria-selected="false" data-stage="1">
+          <span class="stage-num">02</span>
+          <span class="stage-body">
+            <span class="stage-name">La chenille <em>(Sâu)</em></span>
+            <span class="stage-line">Absorbing craft — print, branding, motion, 3D.</span>
+          </span>
+        </button>
+        <button class="stage is-active" type="button" role="tab" id="stage-2" aria-controls="morph-canvas" aria-selected="true" data-stage="2">
+          <span class="stage-num">03</span>
+          <span class="stage-body">
+            <span class="stage-name">La chrysalide <em>(Nhộng)</em> <span class="badge">je suis ici · mình đang ở đây</span></span>
+            <span class="stage-line">En transformation progressive — đang chuyển mình.</span>
+          </span>
+        </button>
+        <button class="stage" type="button" role="tab" id="stage-3" aria-controls="morph-canvas" aria-selected="false" data-stage="3">
+          <span class="stage-num">04</span>
+          <span class="stage-body">
+            <span class="stage-name">Le papillon <em>(Bướm)</em></span>
+            <span class="stage-line">Unfolding — architecture, urbanism &amp; visual systems.</span>
+          </span>
+        </button>
+      </div>
+      <p class="sr-only" id="stage-live" aria-live="polite">Stage 03, La chrysalide</p>
+    </section>
+
+    <section class="visual" aria-label="Morphing architectural line drawing">
+      <canvas id="morph-canvas" role="img" aria-label="Architectural constellation that morphs with the selected stage"></canvas>
+      <div class="caption" aria-hidden="true">
+        <span>Métamorphose</span>
+        <strong id="caption-stage">03 · La chrysalide</strong>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var STROKES = 22;
+      var SAMPLES = 56;
+      var TAU = Math.PI * 2;
+      var REDUCE = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var FINE_POINTER = window.matchMedia("(pointer: fine)").matches;
+
+      var STAGE_META = [
+        { num: "01", name: "L’œuf" },
+        { num: "02", name: "La chenille" },
+        { num: "03", name: "La chrysalide" },
+        { num: "04", name: "Le papillon" }
+      ];
+
+      var canvas = document.getElementById("morph-canvas");
+      var ctx = canvas.getContext("2d", { alpha: false });
+      var buttons = Array.prototype.slice.call(document.querySelectorAll(".stage"));
+      var live = document.getElementById("stage-live");
+      var caption = document.getElementById("caption-stage");
+
+      var selected = 2;
+      var preview = null;
+      var fromStage = 2;
+      var toStage = 2;
+      var morph = 1;
+      var morphStart = 0;
+      var morphDur = REDUCE ? 1 : 920;
+      var time0 = performance.now();
+      var pointer = { x: 0, y: 0, tx: 0, ty: 0, active: false };
+      var view = { w: 1, h: 1, dpr: 1 };
+
+      function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+      function lerp(a, b, t) { return a + (b - a) * t; }
+      function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+      function hypot(dx, dy) { return Math.sqrt(dx * dx + dy * dy); }
+
+      function resample(pts, n, closed) {
+        var out = new Array(n);
+        if (!pts || !pts.length) {
+          for (var z = 0; z < n; z++) out[z] = { x: 0, y: 0 };
+          return out;
+        }
+        var src = closed ? pts.concat([pts[0]]) : pts.slice();
+        if (src.length === 1) {
+          for (var s = 0; s < n; s++) out[s] = { x: src[0].x, y: src[0].y };
+          return out;
+        }
+        var seg = [];
+        var total = 0;
+        for (var i = 0; i < src.length - 1; i++) {
+          var d = hypot(src[i + 1].x - src[i].x, src[i + 1].y - src[i].y);
+          seg.push(d);
+          total += d;
+        }
+        if (total < 1e-8) {
+          for (var k = 0; k < n; k++) out[k] = { x: src[0].x, y: src[0].y };
+          return out;
+        }
+        for (var p = 0; p < n; p++) {
+          var target = closed ? (p / n) * total : (n === 1 ? 0 : (p / (n - 1)) * total);
+          var acc = 0;
+          var j = 0;
+          while (j < seg.length - 1 && acc + seg[j] < target) {
+            acc += seg[j];
+            j++;
+          }
+          var u = seg[j] ? (target - acc) / seg[j] : 0;
+          out[p] = {
+            x: src[j].x + (src[j + 1].x - src[j].x) * u,
+            y: src[j].y + (src[j + 1].y - src[j].y) * u
+          };
+        }
+        return out;
+      }
+
+      function ellipse(cx, cy, rx, ry, n, rot) {
+        var pts = [];
+        var c = Math.cos(rot || 0);
+        var s = Math.sin(rot || 0);
+        for (var i = 0; i < n; i++) {
+          var a = (i / n) * TAU;
+          var x = Math.cos(a) * rx;
+          var y = Math.sin(a) * ry;
+          pts.push({ x: cx + x * c - y * s, y: cy + x * s + y * c });
+        }
+        return pts;
+      }
+
+      function line(x1, y1, x2, y2, n) {
+        var pts = [];
+        for (var i = 0; i < n; i++) {
+          var t = n === 1 ? 0 : i / (n - 1);
+          pts.push({ x: lerp(x1, x2, t), y: lerp(y1, y2, t) });
+        }
+        return pts;
+      }
+
+      function emptyStroke() {
+        return { pts: resample([{ x: 0, y: 0 }], SAMPLES, false), closed: false, alpha: 0, accent: false, weight: 1 };
+      }
+
+      function pack(raw) {
+        var strokes = [];
+        for (var i = 0; i < STROKES; i++) {
+          var item = raw[i];
+          if (!item) {
+            strokes.push(emptyStroke());
+            continue;
+          }
+          strokes.push({
+            pts: resample(item.pts, SAMPLES, !!item.closed),
+            closed: !!item.closed,
+            alpha: item.alpha == null ? 1 : item.alpha,
+            accent: !!item.accent,
+            weight: item.weight || 1
+          });
+        }
+        return strokes;
+      }
+
+      function egg(t) {
+        var breath = 1 + Math.sin(t * 0.7) * 0.012;
+        return pack([
+          { pts: ellipse(0, 0.02, 0.40 * breath, 0.60 * breath, 48, 0), closed: true, weight: 1.35 },
+          { pts: ellipse(0, 0.02, 0.26 * breath, 0.42 * breath, 40, 0), closed: true, alpha: 0.7 },
+          { pts: ellipse(0, 0.02, 0.74, 0.22, 48, 0.42), closed: true, alpha: 0.55 },
+          { pts: ellipse(0, 0.02, 0.70, 0.18, 48, -0.58), closed: true, alpha: 0.45 },
+          { pts: line(-0.92, 0.02, 0.92, 0.02, 8), alpha: 0.38, weight: 0.8 },
+          { pts: line(0, -0.96, 0, 0.98, 8), alpha: 0.38, weight: 0.8 },
+          { pts: [{ x: 0, y: -0.08 }, { x: 0.08, y: 0.02 }, { x: 0, y: 0.12 }, { x: -0.08, y: 0.02 }], closed: true, accent: true, alpha: 0.9 },
+          { pts: line(-0.74, -0.10, -0.74, 0.14, 4), alpha: 0.5 },
+          { pts: line(0.74, -0.10, 0.74, 0.14, 4), alpha: 0.5 },
+          { pts: line(-0.10, -0.96, 0.10, -0.96, 4), alpha: 0.5 },
+          { pts: line(-0.10, 0.98, 0.10, 0.98, 4), alpha: 0.5 },
+          { pts: [{ x: -0.78, y: -0.78 }, { x: -0.62, y: -0.78 }, { x: -0.78, y: -0.62 }], alpha: 0.4 },
+          { pts: [{ x: 0.78, y: -0.78 }, { x: 0.62, y: -0.78 }, { x: 0.78, y: -0.62 }], alpha: 0.4 },
+          { pts: [{ x: -0.78, y: 0.82 }, { x: -0.62, y: 0.82 }, { x: -0.78, y: 0.66 }], alpha: 0.4 },
+          { pts: [{ x: 0.78, y: 0.82 }, { x: 0.62, y: 0.82 }, { x: 0.78, y: 0.66 }], alpha: 0.4 }
+        ]);
+      }
+
+      function caterpillar(t) {
+        var wave = function (x) { return Math.sin(x * 7.2 + t * 1.35) * 0.10; };
+        var upper = [];
+        var lower = [];
+        var spine = [];
+        for (var i = 0; i <= 28; i++) {
+          var u = i / 28;
+          var x = lerp(-0.86, 0.78, u);
+          var y = wave(u);
+          var thick = 0.11 + Math.sin(u * Math.PI) * 0.05;
+          upper.push({ x: x, y: y - thick });
+          lower.push({ x: x, y: y + thick });
+          spine.push({ x: x, y: y });
+        }
+        var strokes = [
+          { pts: upper, weight: 1.3 },
+          { pts: lower, weight: 1.3 },
+          { pts: spine, alpha: 0.55, accent: true }
+        ];
+        for (var s = 0; s < 8; s++) {
+          var su = (s + 0.5) / 8;
+          var sx = lerp(-0.78, 0.70, su);
+          var sy = wave(su);
+          var rx = 0.075;
+          var ry = 0.13 + Math.sin(su * Math.PI) * 0.03;
+          strokes.push({ pts: ellipse(sx, sy, rx, ry, 20, 0), closed: true, alpha: 0.78 });
+        }
+        var hx = 0.86;
+        var hy = wave(1) - 0.01;
+        strokes.push({ pts: ellipse(hx, hy, 0.10, 0.11, 18, 0), closed: true, weight: 1.2 });
+        strokes.push({ pts: line(hx + 0.04, hy - 0.08, hx + 0.16, hy - 0.22, 4), alpha: 0.7 });
+        strokes.push({ pts: line(hx + 0.02, hy - 0.09, hx + 0.08, hy - 0.24, 4), alpha: 0.7 });
+        for (var leg = 0; leg < 4; leg++) {
+          var lu = 0.18 + leg * 0.18;
+          var lx = lerp(-0.78, 0.70, lu);
+          var ly = wave(lu) + 0.14;
+          strokes.push({ pts: line(lx, ly, lx - 0.03, ly + 0.12, 3), alpha: 0.55 });
+        }
+        return pack(strokes);
+      }
+
+      function chrysalisShape(scale, inner) {
+        var pts = [];
+        var n = 48;
+        var width = (inner ? 0.17 : 0.27) * scale;
+        var height = (inner ? 0.46 : 0.62) * scale;
+        for (var i = 0; i < n; i++) {
+          var a = (i / n) * TAU;
+          var cy = Math.sin(a);
+          var cx = Math.cos(a);
+          var pole = Math.pow(Math.abs(cy), 1.35);
+          var belly = 0.42 + 0.58 * (1 - pole);
+          var diamond = 1 - 0.18 * Math.pow(Math.abs(cx), 1.2);
+          var shoulder = cy < 0 ? 0.92 : 1;
+          pts.push({
+            x: cx * width * belly * diamond * shoulder,
+            y: 0.08 + cy * height * (cy < 0 ? 0.96 : 1.04)
+          });
+        }
+        return pts;
+      }
+
+      function chrysalis(t) {
+        var breath = 1 + Math.sin(t * 1.15) * 0.028;
+        var top = -0.50 * breath + 0.08;
+        return pack([
+          { pts: line(0, -0.98, 0, top, 10), alpha: 0.7, weight: 0.8 },
+          { pts: chrysalisShape(breath, false), closed: true, weight: 1.4 },
+          { pts: chrysalisShape(breath, true), closed: true, alpha: 0.7 },
+          { pts: line(-0.22 * breath, -0.08, 0.22 * breath, -0.08, 6), alpha: 0.45 },
+          { pts: line(-0.26 * breath, 0.10, 0.26 * breath, 0.10, 6), alpha: 0.45 },
+          { pts: line(-0.20 * breath, 0.28, 0.20 * breath, 0.28, 6), alpha: 0.45 },
+          { pts: line(0, top, 0, 0.68 * breath, 8), alpha: 0.4, weight: 0.8 },
+          { pts: line(-0.10, -0.18, 0.12, 0.22, 6), accent: true, alpha: 0.95 },
+          { pts: line(0.08, -0.22, -0.11, 0.30, 6), accent: true, alpha: 0.85 },
+          { pts: line(-0.04, -0.02, 0.05, 0.40, 6), accent: true, alpha: 0.8 },
+          { pts: ellipse(0, -0.98, 0.018, 0.018, 10, 0), closed: true, alpha: 0.8 },
+          { pts: ellipse(0, top, 0.022, 0.022, 10, 0), closed: true, accent: true },
+          { pts: line(-0.86, 0.08, -0.40, 0.08, 4), alpha: 0.28 },
+          { pts: line(0.40, 0.08, 0.86, 0.08, 4), alpha: 0.28 },
+          { pts: [{ x: -0.80, y: -0.80 }, { x: -0.64, y: -0.80 }, { x: -0.80, y: -0.64 }], alpha: 0.35 },
+          { pts: [{ x: 0.80, y: -0.80 }, { x: 0.64, y: -0.80 }, { x: 0.80, y: -0.64 }], alpha: 0.35 }
+        ]);
+      }
+
+      function wing(side, kind, beat) {
+        var s = side;
+        var open = 0.78 + 0.22 * beat;
+        if (kind === "fore") {
+          return [
+            { x: 0, y: -0.10 },
+            { x: s * 0.18 * open, y: -0.34 },
+            { x: s * 0.52 * open, y: -0.58 },
+            { x: s * 0.86 * open, y: -0.40 },
+            { x: s * 0.90 * open, y: -0.12 },
+            { x: s * 0.70 * open, y: 0.04 },
+            { x: s * 0.34 * open, y: 0.06 },
+            { x: 0, y: 0.00 }
+          ];
+        }
+        return [
+          { x: 0, y: 0.02 },
+          { x: s * 0.30 * open, y: 0.08 },
+          { x: s * 0.62 * open, y: 0.22 },
+          { x: s * 0.58 * open, y: 0.50 },
+          { x: s * 0.30 * open, y: 0.62 },
+          { x: s * 0.10 * open, y: 0.40 },
+          { x: 0, y: 0.20 }
+        ];
+      }
+
+      function butterfly(t) {
+        var beat = Math.cos(t * 1.55);
+        var strokes = [
+          { pts: [{ x: 0, y: -0.28 }, { x: 0.035, y: -0.08 }, { x: 0.03, y: 0.22 }, { x: 0, y: 0.40 }, { x: -0.03, y: 0.22 }, { x: -0.035, y: -0.08 }], closed: true, weight: 1.25 },
+          { pts: wing(-1, "fore", beat), closed: true, weight: 1.35 },
+          { pts: wing(1, "fore", beat), closed: true, weight: 1.35 },
+          { pts: wing(-1, "hind", beat), closed: true, weight: 1.2 },
+          { pts: wing(1, "hind", beat), closed: true, weight: 1.2 }
+        ];
+        var open = 0.78 + 0.22 * beat;
+        strokes.push({ pts: line(0, -0.08, -0.78 * open, -0.36, 6), alpha: 0.55, accent: true });
+        strokes.push({ pts: line(0, -0.08, 0.78 * open, -0.36, 6), alpha: 0.55, accent: true });
+        strokes.push({ pts: line(0, 0.00, -0.72 * open, -0.08, 6), alpha: 0.45 });
+        strokes.push({ pts: line(0, 0.00, 0.72 * open, -0.08, 6), alpha: 0.45 });
+        strokes.push({ pts: line(0, 0.06, -0.50 * open, 0.46, 6), alpha: 0.5, accent: true });
+        strokes.push({ pts: line(0, 0.06, 0.50 * open, 0.46, 6), alpha: 0.5, accent: true });
+        strokes.push({ pts: line(0, 0.04, -0.42 * open, 0.22, 5), alpha: 0.4 });
+        strokes.push({ pts: line(0, 0.04, 0.42 * open, 0.22, 5), alpha: 0.4 });
+        strokes.push({ pts: line(-0.02, -0.28, -0.16, -0.52, 4), alpha: 0.75 });
+        strokes.push({ pts: line(0.02, -0.28, 0.16, -0.52, 4), alpha: 0.75 });
+        strokes.push({ pts: ellipse(-0.16, -0.52, 0.016, 0.016, 8, 0), closed: true, alpha: 0.8 });
+        strokes.push({ pts: ellipse(0.16, -0.52, 0.016, 0.016, 8, 0), closed: true, alpha: 0.8 });
+        strokes.push({ pts: ellipse(-0.46 * open, -0.28, 0.035, 0.035, 10, 0), closed: true, alpha: 0.55 });
+        strokes.push({ pts: ellipse(0.46 * open, -0.28, 0.035, 0.035, 10, 0), closed: true, alpha: 0.55 });
+        strokes.push({ pts: line(-0.92, 0.78, 0.92, 0.78, 4), alpha: 0.22 });
+        return pack(strokes);
+      }
+
+      var BUILDERS = [egg, caterpillar, chrysalis, butterfly];
+
+      function mixStrokes(a, b, t) {
+        var out = [];
+        for (var i = 0; i < STROKES; i++) {
+          var pts = [];
+          for (var p = 0; p < SAMPLES; p++) {
+            pts.push({
+              x: lerp(a[i].pts[p].x, b[i].pts[p].x, t),
+              y: lerp(a[i].pts[p].y, b[i].pts[p].y, t)
+            });
+          }
+          out.push({
+            pts: pts,
+            closed: t < 0.5 ? a[i].closed : b[i].closed,
+            alpha: lerp(a[i].alpha, b[i].alpha, t),
+            accent: t < 0.5 ? a[i].accent : b[i].accent,
+            weight: lerp(a[i].weight, b[i].weight, t)
+          });
+        }
+        return out;
+      }
+
+      function resize() {
+        var rect = canvas.getBoundingClientRect();
+        view.dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+        view.w = Math.max(1, rect.width);
+        view.h = Math.max(1, rect.height);
+        canvas.width = Math.max(1, Math.round(view.w * view.dpr));
+        canvas.height = Math.max(1, Math.round(view.h * view.dpr));
+        ctx.setTransform(view.dpr, 0, 0, view.dpr, 0, 0);
+      }
+
+      function mapPoint(pt) {
+        var scale = Math.min(view.w, view.h) * 0.42;
+        var cx = view.w * 0.5;
+        var cy = view.h * 0.48;
+        var x = cx + pt.x * scale;
+        var y = cy + pt.y * scale;
+        if (FINE_POINTER && pointer.active) {
+          var dx = pointer.x - x;
+          var dy = pointer.y - y;
+          var d = hypot(dx, dy);
+          var pull = clamp(1 - d / 220, 0, 1);
+          x += dx * 0.045 * pull;
+          y += dy * 0.045 * pull;
+          x += (pointer.x - cx) * 0.018;
+          y += (pointer.y - cy) * 0.018;
+        }
+        return { x: x, y: y };
+      }
+
+      function drawGrid() {
+        ctx.save();
+        ctx.strokeStyle = "#262626";
+        ctx.lineWidth = 1;
+        var step = Math.max(28, Math.round(Math.min(view.w, view.h) / 12));
+        ctx.beginPath();
+        for (var x = 0.5; x < view.w; x += step) {
+          ctx.moveTo(x, 0);
+          ctx.lineTo(x, view.h);
+        }
+        for (var y = 0.5; y < view.h; y += step) {
+          ctx.moveTo(0, y);
+          ctx.lineTo(view.w, y);
+        }
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawStrokes(strokes) {
+        for (var i = 0; i < strokes.length; i++) {
+          var st = strokes[i];
+          if (st.alpha < 0.03) continue;
+          ctx.beginPath();
+          for (var p = 0; p < st.pts.length; p++) {
+            var m = mapPoint(st.pts[p]);
+            if (p === 0) ctx.moveTo(m.x, m.y);
+            else ctx.lineTo(m.x, m.y);
+          }
+          if (st.closed) ctx.closePath();
+          ctx.strokeStyle = st.accent
+            ? "rgba(255,255,153," + (0.35 + st.alpha * 0.65) + ")"
+            : "rgba(255,255,255," + (0.22 + st.alpha * 0.70) + ")";
+          ctx.lineWidth = st.weight;
+          ctx.stroke();
+
+          if (st.alpha > 0.45) {
+            var nodes = st.closed ? [0, Math.floor(SAMPLES / 4), Math.floor(SAMPLES / 2), Math.floor(SAMPLES * 0.75)] : [0, SAMPLES - 1];
+            for (var n = 0; n < nodes.length; n++) {
+              var q = mapPoint(st.pts[nodes[n]]);
+              ctx.fillStyle = st.accent ? "#ffff99" : "#ffffff";
+              ctx.fillRect(q.x - 1.4, q.y - 1.4, 2.8, 2.8);
+            }
+          }
+        }
+      }
+
+      function currentTarget() {
+        return preview == null ? selected : preview;
+      }
+
+      function setStage(index, fromHover) {
+        index = clamp(index, 0, 3);
+        if (!fromHover) {
+          selected = index;
+          preview = null;
+          buttons.forEach(function (btn, i) {
+            var on = i === selected;
+            btn.classList.toggle("is-active", on);
+            btn.classList.remove("is-preview");
+            btn.setAttribute("aria-selected", on ? "true" : "false");
+          });
+          live.textContent = "Stage " + STAGE_META[index].num + ", " + STAGE_META[index].name;
+        }
+        var dest = fromHover ? index : selected;
+        if (dest !== toStage) {
+          fromStage = toStage;
+          toStage = dest;
+          morph = REDUCE ? 1 : 0;
+          morphStart = performance.now();
+        }
+        caption.textContent = STAGE_META[dest].num + " · " + STAGE_META[dest].name;
+      }
+
+      function frame(now) {
+        var t = (now - time0) / 1000;
+        pointer.x += (pointer.tx - pointer.x) * 0.12;
+        pointer.y += (pointer.ty - pointer.y) * 0.12;
+
+        if (morph < 1) {
+          morph = clamp((now - morphStart) / morphDur, 0, 1);
+        }
+        var mt = ease(morph);
+        var a = BUILDERS[fromStage](t);
+        var b = BUILDERS[toStage](t);
+        var strokes = morph >= 1 ? b : mixStrokes(a, b, mt);
+
+        ctx.fillStyle = "#000000";
+        ctx.fillRect(0, 0, view.w, view.h);
+        drawGrid();
+        ctx.lineJoin = "miter";
+        ctx.lineCap = "butt";
+        drawStrokes(strokes);
+
+        requestAnimationFrame(frame);
+      }
+
+      buttons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          setStage(Number(btn.getAttribute("data-stage")), false);
+        });
+        btn.addEventListener("mouseenter", function () {
+          if (!FINE_POINTER) return;
+          preview = Number(btn.getAttribute("data-stage"));
+          buttons.forEach(function (b) { b.classList.toggle("is-preview", b === btn && preview !== selected); });
+          setStage(preview, true);
+        });
+        btn.addEventListener("mouseleave", function () {
+          preview = null;
+          buttons.forEach(function (b) { b.classList.remove("is-preview"); });
+          setStage(selected, true);
+          caption.textContent = STAGE_META[selected].num + " · " + STAGE_META[selected].name;
+        });
+        btn.addEventListener("focus", function () {
+          preview = Number(btn.getAttribute("data-stage"));
+          setStage(preview, true);
+        });
+        btn.addEventListener("blur", function () {
+          preview = null;
+          setStage(selected, true);
+          caption.textContent = STAGE_META[selected].num + " · " + STAGE_META[selected].name;
+        });
+      });
+
+      canvas.addEventListener("pointermove", function (ev) {
+        var rect = canvas.getBoundingClientRect();
+        pointer.tx = ev.clientX - rect.left;
+        pointer.ty = ev.clientY - rect.top;
+        pointer.active = ev.pointerType !== "touch";
+      });
+      canvas.addEventListener("pointerleave", function () { pointer.active = false; });
+      canvas.addEventListener("click", function () {
+        setStage((selected + 1) % 4, false);
+      });
+
+      window.addEventListener("keydown", function (ev) {
+        if (ev.key === "ArrowRight" || ev.key === "ArrowDown") {
+          ev.preventDefault();
+          setStage((selected + 1) % 4, false);
+          buttons[selected].focus();
+        } else if (ev.key === "ArrowLeft" || ev.key === "ArrowUp") {
+          ev.preventDefault();
+          setStage((selected + 3) % 4, false);
+          buttons[selected].focus();
+        } else if (ev.key >= "1" && ev.key <= "4") {
+          setStage(Number(ev.key) - 1, false);
+          buttons[selected].focus();
+        }
+      });
+
+      window.addEventListener("resize", resize);
+      if (window.ResizeObserver) {
+        new ResizeObserver(resize).observe(canvas);
+      }
+
+      resize();
+      caption.textContent = STAGE_META[selected].num + " · " + STAGE_META[selected].name;
+      requestAnimationFrame(frame);
+    })();
+  </script>
+</body>
+</html>
