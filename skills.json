@@ -1,0 +1,156 @@
+{
+ "version": "2026-12-27",
+ "note": "No day-by-day streak log found; streak_days/total_days null until Oliver confirms. Dates from certificates, WordPress, journal and memory traces.",
+ "skills": [
+  {
+   "name": "French — DELF/DALF",
+   "category": "Language",
+   "started_at": "2025",
+   "last_active_at": "2026-12-26",
+   "streak_days": null,
+   "total_days": null,
+   "status": "active",
+   "note": "DELF B1 68/100, TCF-TP B1; đang DELF B2, mục tiêu DALF C1 17/7/2027. Chưa có log ngày nên streak để trống."
+  },
+  {
+   "name": "Journal writing",
+   "category": "Writing",
+   "started_at": "2026-09-20",
+   "last_active_at": "2026-12-26",
+   "streak_days": null,
+   "total_days": null,
+   "status": "active",
+   "note": "29 journal tuần trên WordPress 20/9–21/12/2026."
+  },
+  {
+   "name": "Sketch / Design Drawing",
+   "category": "Architecture",
+   "started_at": "2026-12-24",
+   "last_active_at": "2026-12-26",
+   "streak_days": null,
+   "total_days": null,
+   "status": "active",
+   "note": "Design Drawing tới cross-contour, deadline 2/3/2027."
+  },
+  {
+   "name": "Rhino / 3D wayfinding",
+   "category": "3D & Spatial",
+   "started_at": null,
+   "last_active_at": "2026-12-26",
+   "streak_days": null,
+   "total_days": null,
+   "status": "active",
+   "note": "4 project 3D Maps; đang master 3D wayfinder."
+  },
+  {
+   "name": "Three.js / AI coding",
+   "category": "Code",
+   "started_at": null,
+   "last_active_at": "2026-12-26",
+   "streak_days": null,
+   "total_days": null,
+   "status": "active",
+   "note": "Research Graph, mascot, interactive WordPress."
+  },
+  {
+   "name": "Research & urban planning",
+   "category": "Research",
+   "started_at": null,
+   "last_active_at": "2026-12-26",
+   "streak_days": null,
+   "total_days": null,
+   "status": "active",
+   "note": "141 bài WordPress, graph 19 topics."
+  },
+  {
+   "name": "Photography",
+   "category": "Visual",
+   "started_at": null,
+   "last_active_at": "2026-12-26",
+   "streak_days": null,
+   "total_days": null,
+   "status": "active",
+   "note": "Photographie sync hằng ngày, 17 hình có caption."
+  },
+  {
+   "name": "Swimming / gym",
+   "category": "Health",
+   "started_at": null,
+   "last_active_at": "2026-12-26",
+   "streak_days": null,
+   "total_days": null,
+   "status": "active",
+   "note": "Bơi ếch, gym; chưa có log streak."
+  },
+  {
+   "name": "Harvard Architectural Imagination",
+   "category": "Architecture",
+   "started_at": null,
+   "last_active_at": "2026-12-24",
+   "streak_days": null,
+   "total_days": null,
+   "status": "paused",
+   "note": "Chương 1, audit hết 25/12, quyết enroll lại 27/12."
+  },
+  {
+   "name": "QGIS",
+   "category": "GIS",
+   "started_at": null,
+   "last_active_at": "2026-12-18",
+   "streak_days": null,
+   "total_days": null,
+   "status": "paused",
+   "note": "Học nhẹ giai đoạn Singapore."
+  },
+  {
+   "name": "DaVinci Resolve",
+   "category": "Motion",
+   "started_at": null,
+   "last_active_at": "2026-12-27",
+   "streak_days": null,
+   "total_days": null,
+   "status": "paused",
+   "note": "Task Fairlight 27/12."
+  },
+  {
+   "name": "Chinese — HSK 3",
+   "category": "Language",
+   "started_at": "2017",
+   "last_active_at": null,
+   "streak_days": null,
+   "total_days": null,
+   "status": "dropped",
+   "note": "HSK 3 năm 2017, chưa thấy luyện lại."
+  },
+  {
+   "name": "English — IELTS",
+   "category": "Language",
+   "started_at": "2017",
+   "last_active_at": null,
+   "streak_days": null,
+   "total_days": null,
+   "status": "paused",
+   "note": "IELTS 2017, dùng hằng ngày nhưng không luyện thi."
+  },
+  {
+   "name": "Cinema 4D / Redshift",
+   "category": "3D & Spatial",
+   "started_at": "2022-06",
+   "last_active_at": "2023-11",
+   "streak_days": null,
+   "total_days": null,
+   "status": "dropped",
+   "note": "Dùng ở TTI 2022–2023, nay chuyển Rhino/Three.js."
+  },
+  {
+   "name": "Funkystyle / croissant",
+   "category": "Craft",
+   "started_at": null,
+   "last_active_at": null,
+   "streak_days": null,
+   "total_days": null,
+   "status": "paused",
+   "note": "Kế hoạch giai đoạn Việt Nam 2027–2028, chưa bắt đầu."
+  }
+ ]
+}
