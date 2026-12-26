@@ -4,7 +4,7 @@
   "bg": "#ffffff",
   "fit": "contain",
   "mode": "hourly",
-  "note": "Olymuse + Debi mascot video generated 2026-12-27; hourly states from mascot/states/*.json, click cycles versions. Cron wordpress-mascot-weekly creates a fresh video every Sunday, keep Debi alongside Olymuse.",
+  "note": "Olymuse + Debi (exact Debi avatar avatar-1798108049426538263-3.webp: wavy side-swept hair, no glasses, diamond earrings, gold bracelet, Singapore/Merlion/orchid stickers) mascot video 2026-12-27; hourly states from mascot/states/*.json, click cycles versions. Cron wordpress-mascot-weekly creates a fresh video every Sunday, keep Debi exactly as this avatar alongside Olymuse, do not invent Debi.",
   "items": [
     {
       "state": "coffee",
