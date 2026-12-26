@@ -1,0 +1,721 @@
+{
+ "version": "2026-12-26",
+ "sources": [
+  "OLIVER-HUYNH_M-CV-EN.pdf (December 2026, WordPress media library)",
+  "About Me page (trashed page 3261, old site backup)",
+  "Facts confirmed by Oliver"
+ ],
+ "profile": {
+  "name": "Oliver Huynh",
+  "fullName": "Huynh Nguyen Phuc Truong",
+  "location": {
+   "en": "Singapore",
+   "fr": "Singapour",
+   "vi": "Singapore"
+  },
+  "headline": {
+   "en": "Graphic Designer · 3D Visualizer",
+   "fr": "Designer graphique · Visualisation 3D",
+   "vi": "Nhà thiết kế đồ họa · Diễn họa 3D"
+  },
+  "summary": {
+   "en": "I’m a designer with over 5 years of experience across digital, print, branding, events, motion graphics, and 3D visualisation.",
+   "fr": "Designer avec plus de 5 ans d’expérience en design numérique et imprimé, branding, événementiel, motion design et visualisation 3D.",
+   "vi": "Tôi là nhà thiết kế với hơn 5 năm kinh nghiệm trong thiết kế số, in ấn, thương hiệu, sự kiện, đồ họa chuyển động và diễn họa 3D."
+  },
+  "orientation": {
+   "en": "Now orienting toward urbanism and journalism, drawing on history, geography, society, and technology.",
+   "fr": "S’oriente aujourd’hui vers l’urbanisme et le journalisme, en s’appuyant sur l’histoire, la géographie, la société et la technologie.",
+   "vi": "Hiện đang định hướng sang quy hoạch đô thị và báo chí, dựa trên nền tảng lịch sử, địa lý, xã hội và công nghệ."
+  },
+  "email": "oliverhuynhhh@gmail.com",
+  "links": [
+   {
+    "label": "Portfolio",
+    "url": "https://oliverhuynhsite.wordpress.com"
+   },
+   {
+    "label": "GitHub",
+    "url": "https://github.com/oliverhuynh03"
+   },
+   {
+    "label": "X",
+    "url": "https://x.com/oliverhuynhhh"
+   },
+   {
+    "label": "LinkedIn",
+    "url": "https://www.linkedin.com/in/oliver-huynh-aaabba2b6"
+   }
+  ],
+  "cvPdf": {
+   "label": {
+    "en": "Download CV (PDF)",
+    "fr": "Télécharger le CV (PDF)",
+    "vi": "Tải CV (PDF)"
+   },
+   "url": "https://oliverhuynhsite.wordpress.com/wp-content/uploads/2026/12/oliver-huynh_m-cv-en.pdf"
+  }
+ },
+ "snapshot": {
+  "experienceYears": "5+",
+  "languages": 4
+ },
+ "experience": [
+  {
+   "id": "fim",
+   "start": "2024-04",
+   "end": "2026-01",
+   "period": {
+    "en": "April 2024 – January 2026",
+    "fr": "Avril 2024 – Janvier 2026",
+    "vi": "Tháng 4 2024 – Tháng 1 2026"
+   },
+   "role": {
+    "en": "Event Graphic Designer",
+    "fr": "Designer graphique événementiel",
+    "vi": "Nhà thiết kế đồ họa sự kiện"
+   },
+   "org": "Faber Image Media",
+   "location": {
+    "en": "Singapore",
+    "fr": "Singapour",
+    "vi": "Singapore"
+   },
+   "address": "150 Sims Dr, #04-00, Singapore 387381",
+   "summary": {
+    "en": "Designed visual assets for construction and event projects, including branding, print, motion graphics, and 3D mock-ups.",
+    "fr": "Conception de supports visuels pour des projets de construction et d’événementiel : branding, impression, motion design et maquettes 3D.",
+    "vi": "Thiết kế các ấn phẩm hình ảnh cho các dự án xây dựng và sự kiện, bao gồm thương hiệu, in ấn, đồ họa chuyển động và mô hình 3D."
+   },
+   "details": [
+    {
+     "en": "Coordinated design projects, managed timelines, and prepared presentation materials.",
+     "fr": "Coordination des projets de design, gestion des calendriers et préparation des présentations.",
+     "vi": "Điều phối các dự án thiết kế, quản lý tiến độ và chuẩn bị tài liệu thuyết trình."
+    }
+   ]
+  },
+  {
+   "id": "tti",
+   "start": "2022-06",
+   "end": "2023-11",
+   "period": {
+    "en": "June 2022 – November 2023",
+    "fr": "Juin 2022 – Novembre 2023",
+    "vi": "Tháng 6 2022 – Tháng 11 2023"
+   },
+   "role": {
+    "en": "Assistant Graphic and Motion Manager",
+    "fr": "Assistant responsable graphisme et motion",
+    "vi": "Trợ lý quản lý đồ họa và chuyển động"
+   },
+   "org": "Techtronic Industries Vietnam",
+   "location": {
+    "en": "Ho Chi Minh City, Vietnam",
+    "fr": "Hô Chi Minh-Ville, Vietnam",
+    "vi": "Thành phố Hồ Chí Minh, Việt Nam"
+   },
+   "address": "33 Le Duan Street, District 1, Ho Chi Minh City, Vietnam",
+   "summary": {
+    "en": "Created photorealistic 360° product renders, animations, and marketing videos using Cinema 4D and Redshift.",
+    "fr": "Création de rendus produit 360° photoréalistes, d’animations et de vidéos marketing avec Cinema 4D et Redshift.",
+    "vi": "Tạo các bản dựng sản phẩm 360° chân thực như ảnh chụp, hoạt ảnh và video marketing bằng Cinema 4D và Redshift."
+   },
+   "details": [
+    {
+     "en": "Supported project coordination and transformed creative briefs into motion graphics.",
+     "fr": "Appui à la coordination de projets et traduction des briefs créatifs en motion design.",
+     "vi": "Hỗ trợ điều phối dự án và chuyển hóa các brief sáng tạo thành đồ họa chuyển động."
+    }
+   ]
+  },
+  {
+   "id": "garmin",
+   "start": "2021-04",
+   "end": "2022-06",
+   "period": {
+    "en": "April 2021 – June 2022",
+    "fr": "Avril 2021 – Juin 2022",
+    "vi": "Tháng 4 2021 – Tháng 6 2022"
+   },
+   "role": {
+    "en": "Graphic Designer",
+    "fr": "Designer graphique",
+    "vi": "Nhà thiết kế đồ họa"
+   },
+   "org": "Garmin Vietnam",
+   "location": {
+    "en": "Ho Chi Minh City, Vietnam",
+    "fr": "Hô Chi Minh-Ville, Vietnam",
+    "vi": "Thành phố Hồ Chí Minh, Việt Nam"
+   },
+   "address": "69 Hoàng Văn Thái, Khu đô thị Phú Mỹ Hưng, Tân Mỹ, Hồ Chí Minh, Vietnam",
+   "note": {
+    "en": "Specialist II Graphic Designer",
+    "fr": "Specialist II Graphic Designer",
+    "vi": "Specialist II Graphic Designer"
+   },
+   "summary": {
+    "en": "Developed key visuals, motion graphics, and video content for digital marketing campaigns, while designing event visuals and localizing global creative assets for the Vietnamese market.",
+    "fr": "Création de visuels clés, de motion design et de contenus vidéo pour des campagnes marketing digitales, conception de visuels événementiels et adaptation des créations internationales au marché vietnamien.",
+    "vi": "Xây dựng key visual, đồ họa chuyển động và nội dung video cho các chiến dịch marketing số, đồng thời thiết kế hình ảnh sự kiện và bản địa hóa các ấn phẩm sáng tạo toàn cầu cho thị trường Việt Nam."
+   },
+   "details": []
+  },
+  {
+   "id": "bluetshirt",
+   "start": "2021-03",
+   "end": "2022-01",
+   "period": {
+    "en": "March 2021 – January 2022",
+    "fr": "Mars 2021 – Janvier 2022",
+    "vi": "Tháng 3 2021 – Tháng 1 2022"
+   },
+   "role": {
+    "en": "Freelance Graphic Designer",
+    "fr": "Designer graphique freelance",
+    "vi": "Nhà thiết kế đồ họa tự do"
+   },
+   "org": "TheBlueTshirt",
+   "location": {
+    "en": "Vietnam",
+    "fr": "Vietnam",
+    "vi": "Việt Nam"
+   },
+   "summary": {
+    "en": "Developed graphic and motion assets for social media, e-commerce platforms, and websites.",
+    "fr": "Création de contenus graphiques et animés pour les réseaux sociaux, les plateformes e-commerce et les sites web.",
+    "vi": "Xây dựng các ấn phẩm đồ họa và chuyển động cho mạng xã hội, nền tảng thương mại điện tử và website."
+   },
+   "details": []
+  },
+  {
+   "id": "floatingfolks",
+   "start": "2020",
+   "end": "2020",
+   "period": {
+    "en": "2020",
+    "fr": "2020",
+    "vi": "2020"
+   },
+   "role": {
+    "en": "Intern Motion Graphic Designer",
+    "fr": "Stagiaire motion designer",
+    "vi": "Thực tập sinh thiết kế đồ họa chuyển động"
+   },
+   "org": "The Floating Folks",
+   "location": {
+    "en": "Singapore",
+    "fr": "Singapour",
+    "vi": "Singapore"
+   },
+   "tag": {
+    "en": "Internship",
+    "fr": "Stage",
+    "vi": "Thực tập"
+   },
+   "summary": {
+    "en": "Created motion graphics and collaborated in a team of four to produce short educational explainer videos for a book series featured on YouTube.",
+    "fr": "Création de motion design et collaboration au sein d’une équipe de quatre pour produire de courtes vidéos explicatives éducatives pour une série de livres diffusée sur YouTube.",
+    "vi": "Tạo đồ họa chuyển động và cộng tác trong nhóm bốn người để sản xuất các video giải thích giáo dục ngắn cho một bộ sách được đăng trên YouTube."
+   },
+   "details": []
+  },
+  {
+   "id": "vsa",
+   "start": "2019-05",
+   "end": "2019-08",
+   "period": {
+    "en": "May 2019 – August 2019",
+    "fr": "Mai 2019 – Août 2019",
+    "vi": "Tháng 5 2019 – Tháng 8 2019"
+   },
+   "role": {
+    "en": "Graphic Design Intern",
+    "fr": "Stagiaire en design graphique",
+    "vi": "Thực tập sinh thiết kế đồ họa"
+   },
+   "org": "Very Special Arts Singapore",
+   "location": {
+    "en": "Singapore",
+    "fr": "Singapour",
+    "vi": "Singapore"
+   },
+   "note": {
+    "en": "Now artdis.org",
+    "fr": "Aujourd’hui artdis.org",
+    "vi": "Nay là artdis.org"
+   },
+   "tag": {
+    "en": "Internship",
+    "fr": "Stage",
+    "vi": "Thực tập"
+   },
+   "summary": {
+    "en": "Designed graphics, videos, and illustrations for Facebook and Instagram, while producing print materials including brochures, newsletters, leaflets, and catalogues.",
+    "fr": "Conception de graphismes, vidéos et illustrations pour Facebook et Instagram, et production de supports imprimés : brochures, newsletters, dépliants et catalogues.",
+    "vi": "Thiết kế đồ họa, video và minh họa cho Facebook và Instagram, đồng thời sản xuất ấn phẩm in như brochure, bản tin, tờ rơi và catalogue."
+   },
+   "details": []
+  }
+ ],
+ "education": [
+  {
+   "id": "lasalle",
+   "start": "2017",
+   "end": "2020",
+   "period": {
+    "en": "2017–2020",
+    "fr": "2017–2020",
+    "vi": "2017–2020"
+   },
+   "role": {
+    "en": "Diploma in Communication Design",
+    "fr": "Diplôme en design de communication",
+    "vi": "Văn bằng Diploma ngành Thiết kế Truyền thông"
+   },
+   "org": "LASALLE College of the Arts (University of the Arts Singapore)",
+   "location": {
+    "en": "Singapore",
+    "fr": "Singapour",
+    "vi": "Singapore"
+   },
+   "address": "1 McNally St, Singapore 187940",
+   "summary": {
+    "en": "Bac +3 · Completed 26 May 2020 · Final average 67.58 / 100 · 360 credits",
+    "fr": "Bac +3 · Obtenu le 26 mai 2020 · Moyenne finale 67,58 / 100 · 360 crédits",
+    "vi": "Bac +3 · Hoàn thành ngày 26 tháng 5 năm 2020 · Điểm trung bình cuối khóa 67,58 / 100 · 360 tín chỉ"
+   },
+   "details": []
+  },
+  {
+   "id": "mariecurie",
+   "start": "2014",
+   "end": "2017",
+   "period": {
+    "en": "2014–2017",
+    "fr": "2014–2017",
+    "vi": "2014–2017"
+   },
+   "role": {
+    "en": "High School Diploma",
+    "fr": "Diplôme de fin d’études secondaires",
+    "vi": "Bằng tốt nghiệp Trung học phổ thông"
+   },
+   "org": "Marie Curie High School (THPT Marie Curie)",
+   "location": {
+    "en": "District 3, Ho Chi Minh City, Vietnam",
+    "fr": "District 3, Hô Chi Minh-Ville, Vietnam",
+    "vi": "Quận 3, Thành phố Hồ Chí Minh, Việt Nam"
+   },
+   "address": "159 Nam Kỳ Khởi Nghĩa, Xuân Hòa, Hồ Chí Minh, Vietnam",
+   "summary": {
+    "en": "Grades 10–12 · GPA 7.67 / 10",
+    "fr": "Classes de 10e à 12e · Moyenne 7,67 / 10",
+    "vi": "Lớp 10–12 · Điểm trung bình 7,67 / 10"
+   },
+   "details": [
+    {
+     "en": "Grade 11 (2015–2016): Gold Medal, April History Olympiad",
+     "fr": "Classe de 11e (2015–2016) : médaille d’or, Olympiade d’histoire d’avril",
+     "vi": "Lớp 11 (2015–2016): Huy chương Vàng, Olympic Lịch sử tháng Tư"
+    },
+    {
+     "en": "Grade 12 (2016–2017): Third Prize, City-level Excellent Student in History",
+     "fr": "Classe de 12e (2016–2017) : troisième prix, élève excellent en histoire au niveau de la ville",
+     "vi": "Lớp 12 (2016–2017): Giải Ba, học sinh giỏi Lịch sử cấp thành phố"
+    }
+   ]
+  },
+  {
+   "id": "colette",
+   "start": "2010",
+   "end": "2014",
+   "period": {
+    "en": "2010–2014",
+    "fr": "2010–2014",
+    "vi": "2010–2014"
+   },
+   "role": {
+    "en": "Secondary Education",
+    "fr": "Enseignement secondaire",
+    "vi": "Trung học cơ sở"
+   },
+   "org": "Colette Secondary School",
+   "location": {
+    "en": "Ho Chi Minh City, Vietnam",
+    "fr": "Hô Chi Minh-Ville, Vietnam",
+    "vi": "Thành phố Hồ Chí Minh, Việt Nam"
+   },
+   "address": "10 Hồ Xuân Hương, Xuân Hòa, Hồ Chí Minh, Vietnam",
+   "summary": {
+    "en": "",
+    "fr": "",
+    "vi": ""
+   },
+   "details": []
+  }
+ ],
+ "languages": [
+  {
+   "id": "vi",
+   "name": {
+    "en": "Vietnamese",
+    "fr": "Vietnamien",
+    "vi": "Tiếng Việt"
+   },
+   "level": {
+    "en": "Native",
+    "fr": "Langue maternelle",
+    "vi": "Tiếng mẹ đẻ"
+   },
+   "fill": 100
+  },
+  {
+   "id": "en",
+   "name": {
+    "en": "English",
+    "fr": "Anglais",
+    "vi": "Tiếng Anh"
+   },
+   "level": {
+    "en": "Fluent",
+    "fr": "Courant",
+    "vi": "Thành thạo"
+   },
+   "fill": 85
+  },
+  {
+   "id": "zh",
+   "name": {
+    "en": "Mandarin Chinese",
+    "fr": "Chinois mandarin",
+    "vi": "Tiếng Trung phổ thông"
+   },
+   "level": {
+    "en": "HSK 3",
+    "fr": "HSK 3",
+    "vi": "HSK 3"
+   },
+   "fill": 50
+  },
+  {
+   "id": "fr",
+   "name": {
+    "en": "French",
+    "fr": "Français",
+    "vi": "Tiếng Pháp"
+   },
+   "level": {
+    "en": "DELF B1",
+    "fr": "DELF B1",
+    "vi": "DELF B1"
+   },
+   "fill": 50
+  }
+ ],
+ "certifications": [
+  {
+   "id": "delf",
+   "name": {
+    "en": "DELF B1",
+    "fr": "DELF B1",
+    "vi": "DELF B1"
+   },
+   "issuer": {
+    "en": "Alliance française Singapour",
+    "fr": "Alliance française Singapour",
+    "vi": "Alliance française Singapour"
+   },
+   "date": {
+    "en": "18 December 2025",
+    "fr": "18 décembre 2025",
+    "vi": "18 tháng 12 năm 2025"
+   },
+   "detail": {
+    "en": "Final score 68.0 / 100",
+    "fr": "Note finale 68,0 / 100",
+    "vi": "Điểm cuối cùng 68,0 / 100"
+   }
+  },
+  {
+   "id": "tcf",
+   "name": {
+    "en": "TCF-TP B1",
+    "fr": "TCF-TP B1",
+    "vi": "TCF-TP B1"
+   },
+   "issuer": {
+    "en": "Institut français Hồ Chí Minh",
+    "fr": "Institut français Hồ Chí Minh",
+    "vi": "Institut français Hồ Chí Minh"
+   },
+   "date": {
+    "en": "29 November 2025",
+    "fr": "29 novembre 2025",
+    "vi": "29 tháng 11 năm 2025"
+   },
+   "detail": {
+    "en": "Overall QCM result 370 / 699, B1 level",
+    "fr": "Résultat global QCM 370 / 699, niveau B1",
+    "vi": "Kết quả QCM tổng thể 370 / 699, trình độ B1"
+   }
+  },
+  {
+   "id": "hsk",
+   "name": {
+    "en": "HSK 3",
+    "fr": "HSK 3",
+    "vi": "HSK 3"
+   },
+   "issuer": {
+    "en": "Chinese proficiency certification",
+    "fr": "Certification de chinois",
+    "vi": "Chứng chỉ năng lực tiếng Trung"
+   },
+   "date": {
+    "en": "2017",
+    "fr": "2017",
+    "vi": "2017"
+   },
+   "detail": {
+    "en": "Vietnam",
+    "fr": "Vietnam",
+    "vi": "Việt Nam"
+   }
+  },
+  {
+   "id": "diploma",
+   "name": {
+    "en": "Diploma in Communication Design",
+    "fr": "Diplôme en design de communication",
+    "vi": "Văn bằng Diploma ngành Thiết kế Truyền thông"
+   },
+   "issuer": {
+    "en": "LASALLE College of the Arts, Singapore",
+    "fr": "LASALLE College of the Arts, Singapour",
+    "vi": "LASALLE College of the Arts, Singapore"
+   },
+   "date": {
+    "en": "2020",
+    "fr": "2020",
+    "vi": "2020"
+   },
+   "detail": {
+    "en": "Final average 67.58",
+    "fr": "Moyenne finale 67,58",
+    "vi": "Điểm trung bình cuối khóa 67,58"
+   }
+  }
+ ],
+ "skillGroups": [
+  {
+   "id": "design",
+   "title": {
+    "en": "Design skills",
+    "fr": "Compétences en design",
+    "vi": "Kỹ năng thiết kế"
+   },
+   "items": [
+    {
+     "name": {
+      "en": "Graphic Design",
+      "fr": "Design graphique",
+      "vi": "Thiết kế đồ họa"
+     }
+    },
+    {
+     "name": {
+      "en": "3D Visualization",
+      "fr": "Visualisation 3D",
+      "vi": "Diễn họa 3D"
+     }
+    },
+    {
+     "name": {
+      "en": "Video-Motion",
+      "fr": "Vidéo et motion",
+      "vi": "Video và chuyển động"
+     }
+    },
+    {
+     "name": {
+      "en": "Interaction",
+      "fr": "Interaction",
+      "vi": "Tương tác"
+     },
+     "learning": true
+    },
+    {
+     "name": {
+      "en": "User Interface",
+      "fr": "Interface utilisateur",
+      "vi": "Giao diện người dùng"
+     },
+     "learning": true
+    },
+    {
+     "name": {
+      "en": "Wayfinding",
+      "fr": "Wayfinding",
+      "vi": "Wayfinding"
+     }
+    }
+   ]
+  },
+  {
+   "id": "pipeline",
+   "title": {
+    "en": "Pipeline",
+    "fr": "Pipeline",
+    "vi": "Quy trình"
+   },
+   "items": [
+    {
+     "name": {
+      "en": "Affinity",
+      "fr": "Affinity",
+      "vi": "Affinity"
+     },
+     "use": {
+      "en": "Graphic, layout, photo retouching",
+      "fr": "Graphisme, mise en page, retouche photo",
+      "vi": "Đồ họa, dàn trang, chỉnh sửa ảnh"
+     }
+    },
+    {
+     "name": {
+      "en": "Blender",
+      "fr": "Blender",
+      "vi": "Blender"
+     },
+     "use": {
+      "en": "3D modeling and visualisation",
+      "fr": "Modélisation et visualisation 3D",
+      "vi": "Mô hình hóa và diễn họa 3D"
+     }
+    },
+    {
+     "name": {
+      "en": "Rhino",
+      "fr": "Rhino",
+      "vi": "Rhino"
+     },
+     "use": {
+      "en": "Precision 3D modeling",
+      "fr": "Modélisation 3D de précision",
+      "vi": "Mô hình hóa 3D chính xác"
+     },
+     "learning": true
+    },
+    {
+     "name": {
+      "en": "Figma",
+      "fr": "Figma",
+      "vi": "Figma"
+     },
+     "use": {
+      "en": "User interface",
+      "fr": "Interface utilisateur",
+      "vi": "Giao diện người dùng"
+     }
+    },
+    {
+     "name": {
+      "en": "SketchUp",
+      "fr": "SketchUp",
+      "vi": "SketchUp"
+     },
+     "use": {
+      "en": "3D modeling and technical drawing",
+      "fr": "Modélisation 3D et dessin technique",
+      "vi": "Mô hình hóa 3D và bản vẽ kỹ thuật"
+     }
+    }
+   ]
+  },
+  {
+   "id": "tools",
+   "title": {
+    "en": "Tools",
+    "fr": "Outils",
+    "vi": "Công cụ"
+   },
+   "items": [
+    {
+     "name": {
+      "en": "Affinity",
+      "fr": "Affinity",
+      "vi": "Affinity"
+     }
+    },
+    {
+     "name": {
+      "en": "Adobe Illustrator, Photoshop, InDesign, After Effects, Premiere Pro",
+      "fr": "Adobe Illustrator, Photoshop, InDesign, After Effects, Premiere Pro",
+      "vi": "Adobe Illustrator, Photoshop, InDesign, After Effects, Premiere Pro"
+     }
+    },
+    {
+     "name": {
+      "en": "Blender",
+      "fr": "Blender",
+      "vi": "Blender"
+     }
+    },
+    {
+     "name": {
+      "en": "Cinema 4D + Redshift",
+      "fr": "Cinema 4D + Redshift",
+      "vi": "Cinema 4D + Redshift"
+     }
+    },
+    {
+     "name": {
+      "en": "SketchUp",
+      "fr": "SketchUp",
+      "vi": "SketchUp"
+     }
+    },
+    {
+     "name": {
+      "en": "AutoCAD LT",
+      "fr": "AutoCAD LT",
+      "vi": "AutoCAD LT"
+     }
+    },
+    {
+     "name": {
+      "en": "Rhino 8",
+      "fr": "Rhino 8",
+      "vi": "Rhino 8"
+     },
+     "learning": true
+    },
+    {
+     "name": {
+      "en": "D5",
+      "fr": "D5",
+      "vi": "D5"
+     },
+     "learning": true
+    },
+    {
+     "name": {
+      "en": "DaVinci Resolve",
+      "fr": "DaVinci Resolve",
+      "vi": "DaVinci Resolve"
+     },
+     "learning": true
+    }
+   ]
+  }
+ ],
+ "banner": {
+  "sub": {
+   "en": "Curriculum vitae — graphic design, wayfinding, urbanism, and education.",
+   "fr": "Curriculum vitae — design graphique, wayfinding, urbanisme et formation.",
+   "vi": "Sơ yếu lý lịch — thiết kế đồ họa, wayfinding, quy hoạch đô thị và giáo dục."
+  }
+ }
+}
