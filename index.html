@@ -8,32 +8,35 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23fff'/%3E%3Crect x='5' y='5' width='6' height='6' fill='%23000'/%3E%3C/svg%3E">
 <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
 <style>
   :root {
     --bg: #ffffff;
-    --ink: #111111;
+    --ink: #000000;
     --muted: #6b7280;
     --line: #e3e3e3;
-    --accent: #111111;
+    --line-2: #d4d4d4;
+    --accent: #000000;
     --highlight: #ffff99;
-    --panel: rgba(255,255,255,0.94);
-    --shadow: 0 8px 28px rgba(17, 17, 17, 0.08);
-    --font: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --panel: #ffffff;
+    --font: "Figtree", system-ui, sans-serif;
   }
-  * { box-sizing: border-box; }
+  * { box-sizing: border-box; border-radius: 0; }
   html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font-family: var(--font); overflow: hidden; }
   canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; }
   canvas.dragging { cursor: grabbing; }
   header {
     position: fixed; top: 18px; left: 20px; z-index: 4; pointer-events: none;
   }
-  header h1 { margin: 0; font-size: 15px; font-weight: 700; letter-spacing: -0.01em; color: var(--ink); box-shadow: inset 0 -0.45em var(--highlight); }
+  header h1 {
+    margin: 0; font-size: 15px; font-weight: 600; letter-spacing: -0.01em;
+    color: #000000; background: none; box-shadow: none; text-decoration: none;
+  }
   header p { margin: 4px 0 0; font-size: 12px; color: var(--muted); }
   .panel {
     position: fixed; top: 16px; right: 16px; z-index: 5; width: 260px;
-    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
-    box-shadow: var(--shadow); backdrop-filter: blur(8px);
+    background: var(--panel); border: 1px solid #000000;
     max-height: calc(100vh - 32px); overflow: auto;
   }
   .panel-head {
@@ -42,59 +45,61 @@
   }
   .panel-head span { font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
   .icon-btn {
-    border: 0; background: transparent; color: var(--ink); cursor: pointer;
-    width: 28px; height: 28px; border-radius: 6px; font-size: 16px; line-height: 1;
+    border: 1px solid transparent; background: transparent; color: var(--ink); cursor: pointer;
+    width: 28px; height: 28px; font-size: 16px; line-height: 1;
   }
-  .icon-btn:hover { background: var(--highlight); }
+  .icon-btn:hover, .icon-btn:focus-visible { background: var(--highlight); border-color: #000000; outline: none; }
   .panel-body { padding: 12px; display: grid; gap: 12px; }
   .panel.collapsed .panel-body { display: none; }
   .panel.collapsed { width: auto; }
   label.field { display: grid; gap: 6px; font-size: 12px; color: var(--muted); }
   input[type="search"] {
-    width: 100%; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px;
+    width: 100%; border: 1px solid var(--line-2); padding: 8px 10px;
     font: inherit; font-size: 13px; color: var(--ink); outline: none; background: #fff;
   }
-  input[type="search"]:focus { border-color: var(--accent); }
+  input[type="search"]:focus { border-color: #000000; background: var(--highlight); }
   .pills { display: flex; flex-wrap: wrap; gap: 6px; }
   .pill {
-    border: 1px solid var(--line); background: #fff; border-radius: 999px;
+    border: 1px solid #000000; background: #fff;
     padding: 4px 9px; font: inherit; font-size: 12px; cursor: pointer; color: var(--ink);
     display: inline-flex; align-items: center; gap: 6px;
   }
-  .pill .dot { width: 8px; height: 8px; border-radius: 50%; }
-  .pill.off { opacity: 0.42; text-decoration: line-through; }
-  .toggle { display: flex; align-items: center; justify-content: space-between; font-size: 13px; gap: 8px; }
-  input[type="range"] { width: 100%; accent-color: var(--accent); }
+  .pill:hover, .pill:focus-visible { background: var(--highlight); outline: none; }
+  .pill .dot { width: 8px; height: 8px; border: 1px solid #000000; }
+  .pill.off { opacity: 0.42; text-decoration: line-through; background: #fff; }
+  .toggle { display: flex; align-items: center; justify-content: space-between; font-size: 13px; gap: 8px; color: var(--ink); }
+  input[type="checkbox"] { accent-color: #000000; }
+  input[type="range"] { width: 100%; accent-color: #000000; }
   .slider-val { float: right; color: var(--ink); font-variant-numeric: tabular-nums; }
   .btn {
-    border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 8px 10px;
-    font: inherit; font-size: 13px; cursor: pointer; color: var(--accent); font-weight: 500;
+    border: 1px solid #000000; background: #fff; padding: 8px 10px;
+    font: inherit; font-size: 13px; cursor: pointer; color: #000000; font-weight: 500;
   }
-  .btn:hover { border-color: var(--accent); background: var(--highlight); }
+  .btn:hover, .btn:focus-visible { background: var(--highlight); outline: none; }
   .drawer {
     position: fixed; left: 16px; bottom: 16px; z-index: 5; width: min(340px, calc(100vw - 32px));
-    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
-    box-shadow: var(--shadow); padding: 14px 14px 12px; display: none;
+    background: var(--panel); border: 1px solid #000000; padding: 14px 14px 12px; display: none;
     max-height: min(62vh, 520px); overflow: auto;
   }
   .drawer.open { display: block; }
-  .drawer h2 { margin: 0 28px 8px 0; font-size: 18px; font-weight: 600; letter-spacing: -0.02em; }
+  .drawer h2 { margin: 0 28px 8px 0; font-size: 18px; font-weight: 600; letter-spacing: -0.02em; color: #000000; }
   .badge {
     display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: 0.02em;
-    padding: 2px 8px; border-radius: 999px; color: #fff;
+    padding: 2px 8px; border: 1px solid #000000; color: #000000; background: #ffffff;
   }
+  .badge.focus { background: var(--highlight); }
   .meta { margin: 8px 0 10px; font-size: 13px; color: var(--muted); }
   .drawer h3 { margin: 12px 0 6px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 600; }
   .drawer ul { list-style: none; margin: 0; padding: 0; }
   .drawer li { font-size: 13px; padding: 3px 0; }
   .drawer button.linkish {
-    border: 0; background: none; padding: 0; font: inherit; color: var(--accent); cursor: pointer; text-align: left;
+    border: 0; background: none; padding: 0; font: inherit; color: #000000; cursor: pointer; text-align: left;
   }
-  .drawer button.linkish:hover { text-decoration: underline; }
+  .drawer button.linkish:hover { background: var(--highlight); }
   .close-drawer { position: absolute; top: 8px; right: 8px; }
   .tooltip {
     position: fixed; z-index: 6; pointer-events: none; display: none;
-    background: #111111; color: #fff; font-size: 12px; padding: 5px 8px; border-radius: 6px;
+    background: #000000; color: #fff; font-size: 12px; padding: 5px 8px;
     transform: translate(12px, 14px); white-space: nowrap;
   }
   .error {
@@ -157,15 +162,15 @@
 (function () {
   "use strict";
 
-  const ACCENT = "#111111";
+  const HIGHLIGHT = "#ffff99";
   const DOMAIN_COLORS = {
-    Urbanism: "#111111",
-    History: "#4b5563",
-    Design: "#a16207",
-    Technology: "#6b7280",
-    "Cross-domain": "#9ca3af"
+    "Architecture & Urbanism": "#111111",
+    "French & AI Tools": "#404040",
+    "Design & Visual": "#737373",
+    "History, Society & Journalism": "#a3a3a3",
+    "Cross-domain": "#d4d4d4"
   };
-  const FALLBACK = ["#111111", "#4b5563", "#a16207", "#6b7280", "#374151", "#9ca3af", "#d4d4d4"];
+  const FALLBACK = ["#111111", "#404040", "#737373", "#a3a3a3"];
 
   const canvas = document.getElementById("graph");
   const ctx = canvas.getContext("2d");
@@ -186,6 +191,7 @@
     query: "",
     hover: null,
     selected: null,
+    focusIds: new Set(),
     fade: 0.7,
     sizeMul: 1,
     linkMul: 1,
@@ -300,14 +306,15 @@
       if (!linkVisible(l)) continue;
       const s = l.source;
       const e = l.target;
-      let alpha = 0.55;
-      if (hi) alpha = hi.has(s.id) && hi.has(e.id) && (s.id === state.hover.id || e.id === state.hover.id) ? 0.9 : 0.08;
+      let alpha = 0.9;
+      const hoveredEdge = hi && hi.has(s.id) && hi.has(e.id) && (s.id === state.hover.id || e.id === state.hover.id);
+      if (hi) alpha = hoveredEdge ? 1 : 0.12;
       if (state.query && !(matchesQuery(s) || matchesQuery(e))) alpha *= 0.25;
       const wNorm = 0.6 + 1.8 * (l.weight / maxW);
       ctx.beginPath();
       ctx.moveTo(s.x, s.y);
       ctx.lineTo(e.x, e.y);
-      ctx.strokeStyle = l.domain === "Cross-domain" ? "rgba(156,163,175," + alpha + ")" : "rgba(107,114,128," + alpha + ")";
+      ctx.strokeStyle = hoveredEdge ? "rgba(17,17,17," + alpha + ")" : (l.domain === "Cross-domain" ? "rgba(227,227,227," + alpha + ")" : "rgba(212,212,212," + alpha + ")");
       ctx.lineWidth = (wNorm * state.linkMul) / Math.sqrt(t.k);
       if (l.domain === "Cross-domain") ctx.setLineDash([4 / t.k, 3 / t.k]);
       else ctx.setLineDash([]);
@@ -322,21 +329,21 @@
       if (hi && !hi.has(n.id)) alpha = 0.14;
       if (state.query && !matchesQuery(n)) alpha = Math.min(alpha, 0.16);
       const r = radiusOf(n);
+      const isFocus = state.focusIds.has(n.id);
+      const isHot = (state.hover && state.hover.id === n.id) || (state.selected && state.selected.id === n.id);
       ctx.beginPath();
       ctx.arc(n.x, n.y, r, 0, Math.PI * 2);
-      ctx.fillStyle = colorFor(n.domain);
+      ctx.fillStyle = (isFocus || isHot) ? HIGHLIGHT : colorFor(n.domain);
       ctx.globalAlpha = alpha;
       ctx.fill();
-      if (state.selected && state.selected.id === n.id) {
-        ctx.lineWidth = 2 / t.k;
-        ctx.strokeStyle = "#111111";
-        ctx.stroke();
-      }
+      ctx.lineWidth = ((isFocus || isHot) ? 1.6 : 1) / t.k;
+      ctx.strokeStyle = "#000000";
+      ctx.stroke();
       const labelOn = showLabels || (state.hover && (state.hover.id === n.id || (hi && hi.has(n.id)))) || (state.query && matchesQuery(n));
       if (labelOn) {
         const fadeIn = showLabels ? Math.min(1, (t.k - state.fade) / 0.35 + 0.35) : 1;
         ctx.globalAlpha = alpha * Math.max(0.35, Math.min(1, fadeIn));
-        ctx.fillStyle = "#111111";
+        ctx.fillStyle = "#000000";
         ctx.font = (11 / Math.sqrt(Math.max(t.k, 0.6))) + "px Figtree, system-ui, sans-serif";
         ctx.textAlign = "center";
         ctx.textBaseline = "top";
@@ -383,7 +390,7 @@
     const notes = n.notes || [];
     drawerBody.innerHTML =
       "<h2>" + escapeHtml(n.label) + "</h2>" +
-      '<span class="badge" style="background:' + colorFor(n.domain) + '">' + escapeHtml(n.domain) + "</span>" +
+      '<span class="badge' + (state.focusIds.has(n.id) ? " focus" : "") + '">' + escapeHtml(n.domain) + "</span>" +
       '<p class="meta">' + n.mentions + " mentions</p>" +
       "<h3>Connected keywords</h3>" +
       (nb.length
@@ -511,7 +518,10 @@
       dragNode.fy = null;
       if (simulation) simulation.alphaTarget(0);
       canvas.classList.remove("dragging");
-      if (!dragMoved && pointerDown && pointerDown.node === dragNode) openDrawer(dragNode);
+      if (!dragMoved && pointerDown && pointerDown.node === dragNode) {
+        tooltip.style.display = "none";
+        openDrawer(dragNode);
+      }
       dragNode = null;
     } else if (pointerDown && !pointerDown.node) {
       const moved = Math.hypot(px - pointerDown.x, py - pointerDown.y) > 4;
@@ -576,8 +586,8 @@
   }
 
   function bindControls() {
-    const mobile = window.matchMedia("(max-width: 720px)").matches;
-    if (mobile) panel.classList.add("collapsed");
+    const compact = window.matchMedia("(max-width: 720px), (max-height: 560px)").matches;
+    if (compact) panel.classList.add("collapsed");
     const toggle = document.getElementById("panelToggle");
     const syncToggle = () => { toggle.textContent = panel.classList.contains("collapsed") ? "+" : "–"; };
     syncToggle();
@@ -648,6 +658,9 @@
 
     const ext = d3.extent(state.nodes, (n) => n.mentions);
     radiusScale = d3.scaleSqrt().domain([ext[0] || 1, ext[1] || 10]).range([5, 20]);
+    state.focusIds = new Set(
+      state.nodes.slice().sort((a, b) => b.mentions - a.mentions).slice(0, 3).map((n) => n.id)
+    );
 
     renderDomainPills();
     updateCounters();
