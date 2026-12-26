@@ -30,8 +30,8 @@
   <script>
     (() => {
       const fallback = {
-        src: 'mascot/design.svg',
-        alt: 'Olymuse designing at a ROG Strix G16 with coffee',
+        src: 'mascot/states/research.json',
+        alt: 'Olymuse, the main mascot',
         bg: '#ffffff',
         fit: 'contain'
       };
@@ -45,6 +45,8 @@
         : '#ffffff';
 
       const extensionOf = (src) => {
+        if (src.startsWith('data:video/')) return 'mp4';
+        if (src.startsWith('data:image/')) return 'png';
         try {
           const path = new URL(src, window.location.href).pathname;
           return path.split('.').pop().toLowerCase();
@@ -80,9 +82,19 @@
         return items[0] || fallback;
       };
 
-      const render = (rawConfig) => {
+      const render = async (rawConfig) => {
         const config = { ...fallback, ...(rawConfig || {}) };
-        const item = { ...config, ...pickItem(config) };
+        let item = { ...config, ...pickItem(config) };
+        if (typeof item.src === 'string' && item.src.endsWith('.json')) {
+          try {
+            const stateResponse = await fetch(item.src, { cache: 'no-store' });
+            if (!stateResponse.ok) throw new Error(`state ${stateResponse.status}`);
+            const state = await stateResponse.json();
+            if (state && typeof state.src === 'string') item = { ...item, src: state.src };
+          } catch {
+            if (item.src !== fallback.src) return render(fallback);
+          }
+        }
         const src = typeof item.src === 'string' && item.src.trim() ? item.src.trim() : fallback.src;
         const alt = typeof item.alt === 'string' && item.alt.trim() ? item.alt.trim() : fallback.alt;
         const extension = extensionOf(src);

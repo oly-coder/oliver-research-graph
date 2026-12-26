@@ -1,1 +1,70 @@
-{"alt":"Olymuse designing at a ROG Strix G16 with coffee","bg":"#ffffff","fit":"contain","items":[{"alt":"Olymuse drinking coffee at a ROG Strix G16","bg":"#ffffff","fit":"contain","hours":[7,10],"src":"mascot/coffee.svg","state":"coffee"},{"alt":"Olymuse designing at a ROG Strix G16 with coffee","bg":"#ffffff","fit":"contain","hours":[10,14],"src":"mascot/design.svg","state":"design"},{"alt":"Olymuse coding at a ROG Strix G16 with coffee","bg":"#ffffff","fit":"contain","hours":[14,18],"src":"mascot/code.svg","state":"code"},{"alt":"Olymuse researching at a ROG Strix G16 with coffee","bg":"#ffffff","fit":"contain","hours":[18,22],"src":"mascot/research.svg","state":"research"},{"alt":"Olymuse resting beside a ROG Strix G16","bg":"#ffffff","fit":"contain","hours":[22,7],"src":"mascot/sleep.svg","state":"sleep"}],"mode":"hourly","src":"mascot/design.svg"}
+{
+  "src": "mascot/olymuse.mp4",
+  "alt": "Olymuse, the main mascot",
+  "bg": "#ffffff",
+  "fit": "contain",
+  "mode": "hourly",
+  "note": "Main mascot video sent by Oliver: mascot/olymuse.mp4. Hourly states load compressed copies from mascot/states/*.json so GitHub Pages serves them without binary uploads.",
+  "items": [
+    {
+      "state": "coffee",
+      "hours": [
+        7,
+        10
+      ],
+      "src": "mascot/states/coffee.json",
+      "file": "mascot/olymuse-coffee.mp4",
+      "alt": "Olymuse waking up with coffee",
+      "bg": "#ffffff",
+      "fit": "contain"
+    },
+    {
+      "state": "design",
+      "hours": [
+        10,
+        14
+      ],
+      "src": "mascot/states/design.json",
+      "file": "mascot/olymuse-design.mp4",
+      "alt": "Olymuse making something",
+      "bg": "#ffffff",
+      "fit": "contain"
+    },
+    {
+      "state": "code",
+      "hours": [
+        14,
+        18
+      ],
+      "src": "mascot/states/code.json",
+      "file": "mascot/olymuse-code.mp4",
+      "alt": "Olymuse working at a laptop",
+      "bg": "#ffffff",
+      "fit": "contain"
+    },
+    {
+      "state": "research",
+      "hours": [
+        18,
+        22
+      ],
+      "src": "mascot/states/research.json",
+      "file": "mascot/olymuse-research.mp4",
+      "alt": "Olymuse, the main mascot",
+      "bg": "#ffffff",
+      "fit": "contain"
+    },
+    {
+      "state": "sleep",
+      "hours": [
+        22,
+        7
+      ],
+      "src": "mascot/states/sleep.json",
+      "file": "mascot/olymuse-sleep.mp4",
+      "alt": "Olymuse resting at night",
+      "bg": "#000000",
+      "fit": "contain"
+    }
+  ]
+}
