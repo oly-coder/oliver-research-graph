@@ -24,7 +24,7 @@
 <body>
   <div id="stage"></div>
   <div id="caption" aria-hidden="true">…</div>
-  <button id="hit" type="button" aria-label="Change Olymuse version"></button>
+  <button id="hit" type="button" aria-label="Change Olymuse and Debi version"></button>
   <script>
     (() => {
       const fallback = { state:'research', src:'mascot/states/research.json', alt:'Olymuse, the main mascot', bg:'#ffffff', fit:'contain' };
@@ -33,8 +33,8 @@
       const stage = document.getElementById('stage');
       const caption = document.getElementById('caption');
       const feelings = {
-        coffee: 'cà phê đã…', design: 'đang design…', code: 'đang code…',
-        research: 'nghĩ nghĩ…', sleep: 'buồn ngủ… zzz'
+        coffee: 'Oly + Debi cà phê đã…', design: 'đang design cùng Debi…', code: 'đang code cùng Debi…',
+        research: 'nghĩ nghĩ cùng Debi…', sleep: 'buồn ngủ… zzz'
       };
       const validBg = v => typeof v==='string' && /^#[0-9a-f]{3,8}$/i.test(v.trim()) ? v.trim() : '#ffffff';
 

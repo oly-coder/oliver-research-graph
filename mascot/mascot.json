@@ -1,10 +1,10 @@
 {
-  "src": "mascot/olymuse.mp4",
-  "alt": "Olymuse, the main mascot",
+  "src": "mascot/olymuse-debi.mp4",
+  "alt": "Olymuse and Debi, the mascots",
   "bg": "#ffffff",
   "fit": "contain",
   "mode": "hourly",
-  "note": "Weekly Olymuse mascot video generated 2026-12-26; hourly states from mascot/states/*.json, click cycles versions. Cron wordpress-mascot-weekly creates a fresh video every Sunday.",
+  "note": "Olymuse + Debi mascot video generated 2026-12-27; hourly states from mascot/states/*.json, click cycles versions. Cron wordpress-mascot-weekly creates a fresh video every Sunday, keep Debi alongside Olymuse.",
   "items": [
     {
       "state": "coffee",
@@ -13,8 +13,8 @@
         10
       ],
       "src": "mascot/states/coffee.json",
-      "file": "mascot/olymuse-coffee.mp4",
-      "alt": "Olymuse sipping coffee",
+      "file": "mascot/olymuse-debi-coffee.mp4",
+      "alt": "Olymuse and Debi sipping coffee together",
       "bg": "#ffffff",
       "fit": "contain"
     },
@@ -25,8 +25,8 @@
         14
       ],
       "src": "mascot/states/design.json",
-      "file": "mascot/olymuse-design.mp4",
-      "alt": "Olymuse designing with a pencil",
+      "file": "mascot/olymuse-debi-design.mp4",
+      "alt": "Olymuse designing while Debi holds a notebook",
       "bg": "#ffffff",
       "fit": "contain"
     },
@@ -37,8 +37,8 @@
         18
       ],
       "src": "mascot/states/code.json",
-      "file": "mascot/olymuse-code.mp4",
-      "alt": "Olymuse coding at a laptop",
+      "file": "mascot/olymuse-debi-code.mp4",
+      "alt": "Olymuse coding while Debi points at the laptop",
       "bg": "#ffffff",
       "fit": "contain"
     },
@@ -49,8 +49,8 @@
         22
       ],
       "src": "mascot/states/research.json",
-      "file": "mascot/olymuse-research.mp4",
-      "alt": "Olymuse researching with tiny books",
+      "file": "mascot/olymuse-debi-research.mp4",
+      "alt": "Olymuse and Debi reading tiny books",
       "bg": "#ffffff",
       "fit": "contain"
     },
@@ -61,8 +61,8 @@
         7
       ],
       "src": "mascot/states/sleep.json",
-      "file": "mascot/olymuse-sleep.mp4",
-      "alt": "Olymuse sleepy yawn at night",
+      "file": "mascot/olymuse-debi-sleep.mp4",
+      "alt": "Olymuse and Debi yawning sleepily together",
       "bg": "#ffffff",
       "fit": "contain"
     }
