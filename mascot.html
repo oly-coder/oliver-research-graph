@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oliver Huynh mascot</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    body {
+      display: grid;
+      place-items: center;
+    }
+    img, video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+    }
+  </style>
+</head>
+<body>
+  <script>
+    (() => {
+      const fallback = {
+        src: 'mascot/design.svg',
+        alt: 'Olymuse designing at a ROG Strix G16 with coffee',
+        bg: '#ffffff',
+        fit: 'contain'
+      };
+
+      const validFit = (value) => ['contain', 'cover', 'fill', 'none', 'scale-down'].includes(value)
+        ? value
+        : 'contain';
+
+      const validBackground = (value) => typeof value === 'string' && /^#[0-9a-f]{3,8}$/i.test(value.trim())
+        ? value.trim()
+        : '#ffffff';
+
+      const extensionOf = (src) => {
+        try {
+          const path = new URL(src, window.location.href).pathname;
+          return path.split('.').pop().toLowerCase();
+        } catch {
+          return '';
+        }
+      };
+
+      const pickItem = (config) => {
+        const items = Array.isArray(config.items)
+          ? config.items.filter((item) => item && typeof item.src === 'string' && item.src.trim())
+          : [];
+
+        if (config.mode === 'random' && items.length) {
+          return items[Math.floor(Math.random() * items.length)];
+        }
+
+        if (config.mode === 'hourly' && items.length) {
+          const hour = new Date().getHours();
+          const scheduled = items.find((item) => {
+            const range = Array.isArray(item.hours) ? item.hours : null;
+            if (!range || range.length !== 2) return false;
+            const [start, end] = range.map(Number);
+            if (!Number.isFinite(start) || !Number.isFinite(end)) return false;
+            return start <= end
+              ? hour >= start && hour < end
+              : hour >= start || hour < end;
+          });
+          return scheduled || items[hour % items.length];
+        }
+
+        if (typeof config.src === 'string' && config.src.trim()) return config;
+        return items[0] || fallback;
+      };
+
+      const render = (rawConfig) => {
+        const config = { ...fallback, ...(rawConfig || {}) };
+        const item = { ...config, ...pickItem(config) };
+        const src = typeof item.src === 'string' && item.src.trim() ? item.src.trim() : fallback.src;
+        const alt = typeof item.alt === 'string' && item.alt.trim() ? item.alt.trim() : fallback.alt;
+        const extension = extensionOf(src);
+
+        document.documentElement.style.background = validBackground(item.bg);
+        document.body.style.background = validBackground(item.bg);
+        document.body.replaceChildren();
+
+        let media;
+        if (extension === 'mp4' || extension === 'webm') {
+          media = document.createElement('video');
+          media.src = src;
+          media.autoplay = true;
+          media.muted = true;
+          media.loop = true;
+          media.playsInline = true;
+          media.setAttribute('aria-label', alt);
+          if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            media.autoplay = false;
+            media.pause();
+          }
+        } else {
+          media = document.createElement('img');
+          media.src = src;
+          media.alt = alt;
+          media.decoding = 'async';
+        }
+
+        media.style.objectFit = validFit(item.fit);
+        media.addEventListener('error', () => {
+          if (src !== fallback.src) render(fallback);
+        }, { once: true });
+        document.body.append(media);
+
+        if (media instanceof HTMLVideoElement && media.autoplay) {
+          media.play().catch(() => {});
+        }
+      };
+
+      fetch('mascot/mascot.json', { cache: 'no-store' })
+        .then((response) => {
+          if (!response.ok) throw new Error(`mascot.json ${response.status}`);
+          return response.json();
+        })
+        .then(render)
+        .catch(() => render(fallback));
+    })();
+  </script>
+</body>
+</html>
