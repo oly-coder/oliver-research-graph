@@ -6,167 +6,89 @@
   <title>Oliver Huynh mascot</title>
   <style>
     * { box-sizing: border-box; }
-    html, body {
-      width: 100%;
-      height: 100%;
-      margin: 0;
-      overflow: hidden;
-      background: #ffffff;
-    }
-    body { position: relative; cursor: pointer; }
+    html, body { width:100%; height:100%; margin:0; overflow:hidden; background:#ffffff; }
+    body { position:relative; cursor:pointer; font-family:system-ui,sans-serif; }
     img, video {
-      position: absolute;
-      inset: 0;
-      display: block;
-      width: 100%;
-      height: 100%;
-      max-width: 100%;
-      max-height: 100%;
-      padding: 6px;
-      object-fit: contain;
-      object-position: center center;
+      position:absolute; inset:0; display:block; width:100%; height:100%;
+      max-width:100%; max-height:100%; padding:6px 6px 26px;
+      object-fit:contain; object-position:center center; pointer-events:none;
     }
+    #label {
+      position:absolute; left:50%; bottom:5px; transform:translateX(-50%);
+      padding:2px 10px; border:1px solid #111; border-radius:999px;
+      background:#ffff99; color:#111; font-size:11px; line-height:1.4;
+      pointer-events:none; white-space:nowrap; z-index:2;
+    }
+    #hit { position:absolute; inset:0; z-index:3; background:transparent; border:0; cursor:pointer; }
   </style>
 </head>
 <body>
+  <div id="stage"></div>
+  <div id="label">Olymuse</div>
+  <button id="hit" type="button" aria-label="Change Olymuse version"></button>
   <script>
     (() => {
-      const fallback = {
-        src: 'mascot/states/research.json',
-        alt: 'Olymuse, the main mascot',
-        bg: '#ffffff',
-        fit: 'contain'
-      };
+      const fallback = { state:'research', src:'mascot/states/research.json', alt:'Olymuse, the main mascot', bg:'#ffffff', fit:'contain' };
+      let items = [fallback];
+      let index = 0;
+      const stage = document.getElementById('stage');
+      const label = document.getElementById('label');
+      const validBg = v => typeof v==='string' && /^#[0-9a-f]{3,8}$/i.test(v.trim()) ? v.trim() : '#ffffff';
 
-      const validFit = (value) => ['contain', 'cover', 'fill', 'none', 'scale-down'].includes(value)
-        ? value
-        : 'contain';
-
-      const validBackground = (value) => typeof value === 'string' && /^#[0-9a-f]{3,8}$/i.test(value.trim())
-        ? value.trim()
-        : '#ffffff';
-
-      const extensionOf = (src) => {
-        if (src.startsWith('data:video/')) return 'mp4';
-        if (src.startsWith('data:image/')) return 'png';
-        try {
-          const path = new URL(src, window.location.href).pathname;
-          return path.split('.').pop().toLowerCase();
-        } catch {
-          return '';
-        }
-      };
-
-      let allItems = [];
-      let currentState = '';
-      const pickItem = (config) => {
-        allItems = Array.isArray(config.items) ? config.items : [];
-        const wanted = new URLSearchParams(window.location.search).get('state');
-        if (wanted) {
-          const found = allItems.find((i) => i.state === wanted);
-          if (found) return found;
-        }
-        const items = Array.isArray(config.items)
-          ? config.items.filter((item) => item && typeof item.src === 'string' && item.src.trim())
-          : [];
-
-        if (config.mode === 'random' && items.length) {
-          return items[Math.floor(Math.random() * items.length)];
-        }
-
-        if (config.mode === 'hourly' && items.length) {
-          const hour = new Date().getHours();
-          const scheduled = items.find((item) => {
-            const range = Array.isArray(item.hours) ? item.hours : null;
-            if (!range || range.length !== 2) return false;
-            const [start, end] = range.map(Number);
-            if (!Number.isFinite(start) || !Number.isFinite(end)) return false;
-            return start <= end
-              ? hour >= start && hour < end
-              : hour >= start || hour < end;
-          });
-          return scheduled || items[hour % items.length];
-        }
-
-        if (typeof config.src === 'string' && config.src.trim()) return config;
-        return items[0] || fallback;
-      };
-
-      const render = async (rawConfig) => {
-        const config = { ...fallback, ...(rawConfig || {}) };
-        let item = { ...config, ...pickItem(config) };
+      async function show(i) {
+        index = ((i % items.length) + items.length) % items.length;
+        let item = { ...fallback, ...items[index] };
         if (typeof item.src === 'string' && item.src.endsWith('.json')) {
-          try {
-            const stateResponse = await fetch(item.src, { cache: 'no-store' });
-            if (!stateResponse.ok) throw new Error(`state ${stateResponse.status}`);
-            const state = await stateResponse.json();
-            if (state && typeof state.src === 'string') item = { ...item, src: state.src };
-          } catch {
-            if (item.src !== fallback.src) return render(fallback);
-          }
+          const r = await fetch(item.src + '?v=' + Date.now(), { cache:'no-store' });
+          if (!r.ok) throw new Error('state ' + r.status);
+          const s = await r.json();
+          if (s && typeof s.src === 'string') item = { ...item, src:s.src };
         }
-        const src = typeof item.src === 'string' && item.src.trim() ? item.src.trim() : fallback.src;
-        const alt = typeof item.alt === 'string' && item.alt.trim() ? item.alt.trim() : fallback.alt;
-        const extension = extensionOf(src);
-
-        document.documentElement.style.background = validBackground(item.bg);
-        document.body.style.background = validBackground(item.bg);
-        currentState = item.state || '';
-        document.body.dataset.state = currentState;
-        document.body.title = currentState ? `Olymuse · ${currentState} · click to change` : 'Olymuse';
-        document.body.replaceChildren();
-
+        document.documentElement.style.background = validBg(item.bg);
+        document.body.style.background = validBg(item.bg);
+        document.body.dataset.state = item.state || '';
+        label.textContent = 'Olymuse · ' + (item.state || '') + ' ↻';
+        stage.replaceChildren();
+        const isVideo = item.src.startsWith('data:video/') || /\.(mp4|webm)(\?|$)/i.test(item.src);
         let media;
-        if (extension === 'mp4' || extension === 'webm') {
+        if (isVideo) {
           media = document.createElement('video');
-          media.muted = true;
-          media.defaultMuted = true;
-          media.autoplay = true;
-          media.loop = true;
-          media.playsInline = true;
-          media.setAttribute('muted', '');
-          media.setAttribute('autoplay', '');
-          media.setAttribute('loop', '');
-          media.setAttribute('playsinline', '');
-          media.setAttribute('aria-label', alt);
-          media.addEventListener('canplay', () => {
-            media.play().catch(() => {});
-          });
-          media.src = src;
+          media.muted = true; media.defaultMuted = true; media.autoplay = true;
+          media.loop = true; media.playsInline = true;
+          ['muted','autoplay','loop','playsinline'].forEach(a => media.setAttribute(a,''));
+          media.setAttribute('aria-label', item.alt || 'Olymuse');
+          media.addEventListener('canplay', () => media.play().catch(()=>{}));
+          media.src = item.src;
         } else {
           media = document.createElement('img');
-          media.src = src;
-          media.alt = alt;
-          media.decoding = 'async';
+          media.src = item.src; media.alt = item.alt || 'Olymuse';
         }
+        media.style.objectFit = item.fit || 'contain';
+        stage.append(media);
+        if (media instanceof HTMLVideoElement) media.play().catch(()=>{});
+      }
 
-        media.style.objectFit = validFit(item.fit);
-        media.addEventListener('error', () => {
-          if (src !== fallback.src) render(fallback);
-        }, { once: true });
-        document.body.append(media);
-
-        if (media instanceof HTMLVideoElement) {
-          media.play().catch(() => {});
-        }
-      };
-
-      document.body.addEventListener('click', () => {
-        if (!allItems.length) return;
-        const idx = allItems.findIndex((i) => i.state === currentState);
-        const next = allItems[(idx + 1) % allItems.length];
-        const url = new URL(window.location.href);
-        url.searchParams.set('state', next.state);
-        window.history.replaceState(null, '', url);
-        fetch('mascot/mascot.json', { cache: 'no-store' }).then(r=>r.json()).then(render).catch(()=>render(fallback));
+      // Click anywhere: cycle version immediately from memory, no refetch/history.
+      document.getElementById('hit').addEventListener('click', (e) => {
+        e.preventDefault(); e.stopPropagation();
+        show(index + 1).catch(()=>{});
       });
-      fetch('mascot/mascot.json', { cache: 'no-store' })
-        .then((response) => {
-          if (!response.ok) throw new Error(`mascot.json ${response.status}`);
-          return response.json();
+
+      fetch('mascot/mascot.json?v=' + Date.now(), { cache:'no-store' })
+        .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(config => {
+          if (Array.isArray(config.items) && config.items.length) items = config.items;
+          const wanted = new URLSearchParams(location.search).get('state');
+          let start = items.findIndex(i => i.state === wanted);
+          if (start < 0) {
+            const hour = new Date().getHours();
+            start = items.findIndex(i => Array.isArray(i.hours) &&
+              (i.hours[0] <= i.hours[1] ? hour >= i.hours[0] && hour < i.hours[1]
+                                        : hour >= i.hours[0] || hour < i.hours[1]));
+          }
+          return show(start < 0 ? 0 : start);
         })
-        .then(render)
-        .catch(() => render(fallback));
+        .catch(() => show(0));
     })();
   </script>
 </body>
