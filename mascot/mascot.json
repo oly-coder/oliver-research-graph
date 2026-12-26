@@ -63,7 +63,7 @@
       "src": "mascot/states/sleep.json",
       "file": "mascot/olymuse-sleep.mp4",
       "alt": "Olymuse resting at night",
-      "bg": "#000000",
+      "bg": "#ffffff",
       "fit": "contain"
     }
   ]

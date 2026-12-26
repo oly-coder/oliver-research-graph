@@ -106,16 +106,20 @@
         let media;
         if (extension === 'mp4' || extension === 'webm') {
           media = document.createElement('video');
-          media.src = src;
-          media.autoplay = true;
           media.muted = true;
+          media.defaultMuted = true;
+          media.autoplay = true;
           media.loop = true;
           media.playsInline = true;
+          media.setAttribute('muted', '');
+          media.setAttribute('autoplay', '');
+          media.setAttribute('loop', '');
+          media.setAttribute('playsinline', '');
           media.setAttribute('aria-label', alt);
-          if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-            media.autoplay = false;
-            media.pause();
-          }
+          media.addEventListener('canplay', () => {
+            media.play().catch(() => {});
+          });
+          media.src = src;
         } else {
           media = document.createElement('img');
           media.src = src;
@@ -129,7 +133,7 @@
         }, { once: true });
         document.body.append(media);
 
-        if (media instanceof HTMLVideoElement && media.autoplay) {
+        if (media instanceof HTMLVideoElement) {
           media.play().catch(() => {});
         }
       };
