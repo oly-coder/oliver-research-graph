@@ -156,12 +156,13 @@ addEventListener('resize', () => Graph.width(el.clientWidth).height(el.clientHei
     });
 
     if (root.__threeObj) {
-      const pulse = 0.5 + 0.5 * Math.sin(time * 3.2);
-      root.__threeObj.scale.setScalar(1 + pulse * 0.07);
+      const bounce = Math.abs(Math.sin(time * 4.6));
+      const pulse = bounce * bounce * (3 - 2 * bounce);
+      root.__threeObj.scale.setScalar(1 + pulse * 0.2);
       root.__threeObj.traverse(o => {
         if (!o.material || !o.material.color) return;
-        o.material.color.setHSL(0.16, 1, 0.72 - pulse * 0.2);
-        if (o.material.emissive) o.material.emissive.setHSL(0.16, 1, pulse * 0.28);
+        o.material.color.setHSL(0.15, 1, 0.84 - pulse * 0.4);
+        if (o.material.emissive) o.material.emissive.setHSL(0.15, 1, pulse * 0.55);
       });
     }
     const dir = Graph.controls().target.clone().sub(cam.position);
