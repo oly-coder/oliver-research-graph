@@ -14,9 +14,9 @@
    "vi": "Singapore"
   },
   "headline": {
-   "en": "Graphic Designer · 3D Visualizer",
-   "fr": "Designer graphique · Visualisation 3D",
-   "vi": "Nhà thiết kế đồ họa · Diễn họa 3D"
+   "en": "Designer and Writer",
+   "fr": "Designer et auteur",
+   "vi": "Nhà thiết kế và cây viết"
   },
   "summary": {
    "en": "I’m a designer with over 5 years of experience across digital, print, branding, events, motion graphics, and 3D visualisation.",
@@ -24,24 +24,12 @@
    "vi": "Tôi là nhà thiết kế với hơn 5 năm kinh nghiệm trong thiết kế số, in ấn, thương hiệu, sự kiện, đồ họa chuyển động và diễn họa 3D."
   },
   "orientation": {
-   "en": "Now orienting toward urbanism and journalism, drawing on history, geography, society, and technology.",
-   "fr": "S’oriente aujourd’hui vers l’urbanisme et le journalisme, en s’appuyant sur l’histoire, la géographie, la société et la technologie.",
-   "vi": "Hiện đang định hướng sang quy hoạch đô thị và báo chí, dựa trên nền tảng lịch sử, địa lý, xã hội và công nghệ."
+   "en": "",
+   "fr": "",
+   "vi": ""
   },
   "email": "oliverhuynhhh@gmail.com",
   "links": [
-   {
-    "label": "Portfolio",
-    "url": "https://oliverhuynhsite.wordpress.com"
-   },
-   {
-    "label": "GitHub",
-    "url": "https://github.com/oliverhuynh03"
-   },
-   {
-    "label": "X",
-    "url": "https://x.com/oliverhuynhhh"
-   },
    {
     "label": "LinkedIn",
     "url": "https://www.linkedin.com/in/oliver-huynh-aaabba2b6"
@@ -71,9 +59,9 @@
     "vi": "Tháng 4 2024 – Tháng 1 2026"
    },
    "role": {
-    "en": "Event Graphic Designer",
-    "fr": "Designer graphique événementiel",
-    "vi": "Nhà thiết kế đồ họa sự kiện"
+    "en": "Event designer",
+    "fr": "Designer événementiel",
+    "vi": "Nhà thiết kế sự kiện"
    },
    "org": "Faber Image Media",
    "location": {
@@ -270,7 +258,7 @@
     "vi": "2017–2020"
    },
    "role": {
-    "en": "Diploma in Communication Design",
+    "en": "Diploma in Design Communication",
     "fr": "Diplôme en design de communication",
     "vi": "Văn bằng Diploma ngành Thiết kế Truyền thông"
    },
@@ -354,6 +342,34 @@
     "vi": ""
    },
    "details": []
+  },
+  {
+   "id": "primary",
+   "start": "2005",
+   "end": "2010",
+   "period": {
+    "en": "2005–2010",
+    "fr": "2005–2010",
+    "vi": "2005–2010"
+   },
+   "role": {
+    "en": "Primary Education",
+    "fr": "Enseignement primaire",
+    "vi": "Tiểu học"
+   },
+   "org": "Mương Mán Primary School → Phú Trinh 1 Primary School",
+   "location": {
+    "en": "Phan Thiết, Vietnam",
+    "fr": "Phan Thiết, Vietnam",
+    "vi": "Phan Thiết, Việt Nam"
+   },
+   "address": "",
+   "summary": {
+    "en": "",
+    "fr": "",
+    "vi": ""
+   },
+   "details": []
   }
  ],
  "languages": [
@@ -415,6 +431,52 @@
   }
  ],
  "certifications": [
+  {
+   "id": "diploma",
+   "name": {
+    "en": "Diploma in Design Communication",
+    "fr": "Diplôme en design de communication",
+    "vi": "Văn bằng Diploma ngành Thiết kế Truyền thông"
+   },
+   "issuer": {
+    "en": "LASALLE College of the Arts, Singapore",
+    "fr": "LASALLE College of the Arts, Singapour",
+    "vi": "LASALLE College of the Arts, Singapore"
+   },
+   "date": {
+    "en": "2020",
+    "fr": "2020",
+    "vi": "2020"
+   },
+   "detail": {
+    "en": "Final average 67.58",
+    "fr": "Moyenne finale 67,58",
+    "vi": "Điểm trung bình cuối khóa 67,58"
+   }
+  },
+  {
+   "id": "ielts",
+   "name": {
+    "en": "English — IELTS",
+    "fr": "Anglais — IELTS",
+    "vi": "Tiếng Anh — IELTS"
+   },
+   "issuer": {
+    "en": "Fluent",
+    "fr": "Courant",
+    "vi": "Thành thạo"
+   },
+   "date": {
+    "en": "2017",
+    "fr": "2017",
+    "vi": "2017"
+   },
+   "detail": {
+    "en": "",
+    "fr": "",
+    "vi": ""
+   }
+  },
   {
    "id": "delf",
    "name": {
@@ -482,29 +544,6 @@
     "en": "Vietnam",
     "fr": "Vietnam",
     "vi": "Việt Nam"
-   }
-  },
-  {
-   "id": "diploma",
-   "name": {
-    "en": "Diploma in Communication Design",
-    "fr": "Diplôme en design de communication",
-    "vi": "Văn bằng Diploma ngành Thiết kế Truyền thông"
-   },
-   "issuer": {
-    "en": "LASALLE College of the Arts, Singapore",
-    "fr": "LASALLE College of the Arts, Singapour",
-    "vi": "LASALLE College of the Arts, Singapore"
-   },
-   "date": {
-    "en": "2020",
-    "fr": "2020",
-    "vi": "2020"
-   },
-   "detail": {
-    "en": "Final average 67.58",
-    "fr": "Moyenne finale 67,58",
-    "vi": "Điểm trung bình cuối khóa 67,58"
    }
   }
  ],
