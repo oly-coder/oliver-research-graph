@@ -10,13 +10,14 @@
     body { position:relative; cursor:pointer; font-family:system-ui,sans-serif; }
     img, video {
       position:absolute; inset:0; display:block; width:100%; height:100%;
-      max-width:100%; max-height:100%; padding:6px 6px 24px;
+      max-width:100%; max-height:100%; padding:6px 6px 32px;
       object-fit:contain; object-position:center center; pointer-events:none;
     }
-    /* One plain line of text under Olymuse's feet, no frame. */
+    /* Plain text under Olymuse's feet, no frame; wraps inside 176x176. */
     #caption {
-      position:absolute; left:0; right:0; bottom:4px; z-index:2; pointer-events:none;
-      text-align:center; color:#6b7280; font-size:11px; line-height:1.3; white-space:nowrap;
+      position:absolute; left:6px; right:6px; bottom:4px; z-index:2; pointer-events:none;
+      text-align:center; color:#6b7280; font-size:11px; line-height:1.3;
+      white-space:normal; overflow-wrap:anywhere;
     }
     #hit { position:absolute; inset:0; z-index:3; background:transparent; border:0; cursor:pointer; }
   </style>
@@ -32,10 +33,25 @@
       let index = 0;
       const stage = document.getElementById('stage');
       const caption = document.getElementById('caption');
-      const feelings = {
-        coffee: 'Oly + Debi cà phê đã…', design: 'đang design cùng Debi…', code: 'đang code cùng Debi…',
-        research: 'nghĩ nghĩ cùng Debi…', sleep: 'buồn ngủ… zzz'
+      const params = new URLSearchParams(location.search);
+      const requestedLang = (params.get('lang') || 'en').toLowerCase();
+      const lang = ['en', 'fr', 'vi'].includes(requestedLang) ? requestedLang : 'en';
+      document.documentElement.lang = lang;
+      const captions = {
+        en: {
+          coffee: 'Oly + Debi, coffee first…', design: 'Designing with Debi…', code: 'Coding with Debi…',
+          research: 'Thinking with Debi…', sleep: 'Sleepy… zzz'
+        },
+        fr: {
+          coffee: 'Café avec Debi…', design: 'Je design avec Debi…', code: 'Je code avec Debi…',
+          research: 'Je réfléchis avec Debi…', sleep: 'Envie de dormir… zzz'
+        },
+        vi: {
+          coffee: 'Oly + Debi cà phê đã…', design: 'đang design cùng Debi…', code: 'đang code cùng Debi…',
+          research: 'nghĩ nghĩ cùng Debi…', sleep: 'buồn ngủ… zzz'
+        }
       };
+      const feelings = captions[lang];
       const validBg = v => typeof v==='string' && /^#[0-9a-f]{3,8}$/i.test(v.trim()) ? v.trim() : '#ffffff';
 
       async function show(i) {
@@ -81,7 +97,7 @@
         .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
         .then(config => {
           if (Array.isArray(config.items) && config.items.length) items = config.items;
-          const wanted = new URLSearchParams(location.search).get('state');
+          const wanted = params.get('state');
           let start = items.findIndex(i => i.state === wanted);
           if (start < 0) {
             const hour = new Date().getHours();

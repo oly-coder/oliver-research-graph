@@ -586,8 +586,7 @@
   }
 
   function bindControls() {
-    const compact = window.matchMedia("(max-width: 720px), (max-height: 560px)").matches;
-    if (compact) panel.classList.add("collapsed");
+    panel.classList.add("collapsed");
     const toggle = document.getElementById("panelToggle");
     const syncToggle = () => { toggle.textContent = panel.classList.contains("collapsed") ? "+" : "–"; };
     syncToggle();
