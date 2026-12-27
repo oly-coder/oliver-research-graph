@@ -21,3 +21,5 @@
 - Nhánh con nhỏ tạo thêm nhánh nhỏ như nhánh cây, kết nối nhau khi cùng chủ đề, không ai che overlay lên Oliver tâm.
 - Node Oliver always front, không được che.
 - 3D graph không cần body shade 3D, cần text label.
+
+- Topics & Research chỉ dùng một hệ label HTML overlay trong init; xóa CSS2D/nodeThreeObject và radial/center force cũ để tránh nhập nhằn. VIEW=null, bấm C để copy camera view, sau đó thay chuỗi đã copy vào VIEW.
