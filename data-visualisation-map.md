@@ -1,0 +1,12 @@
+# Radial map rules — Oliver
+- Tâm Oliver là mặt trời, to nhất, có text Oliver.
+- Node chính là hành tinh, size theo mentions thật, focus nhiều thì to.
+- Node phụ là bài viết thật, có text, xòe như tán cây, không bao giờ chụm lại, không tụ vào tâm.
+- Tâm đẩy node ra xa, không hút vào. Bỏ trọng lực về tâm.
+- Dây Oliver -> node chính -> node phụ co dãn lò xo, càng ngày đẩy xa ra, chuyển động dynamic.
+- Khoảng cách dynamic, không bằng nhau. Giang rộng 2 bên trái phải như hệ mặt trời.
+- Frame reload chuẩn, mặc định zoom in, fit khung, không slider.
+- Interactive: zoom cuộn chuột, pan kéo nền, rotate Shift+cuộn, kéo node thả về.
+- Màu theo UI: Research #FF6B57, Projects #7AE582, Writings #FFFF99, Journal #8FD3FE, Résumé #D6B8FF, Photographie #FFB870, Videographie #7FE5D9.
+- Personality tab cuối, neuron reference, connected dots fluid, zoom pan interactive.
+- Gom sửa 1 lần rồi push GitHub, không lắt nhắt.
