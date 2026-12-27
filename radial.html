@@ -134,7 +134,8 @@ addEventListener('resize', () => Graph.width(el.clientWidth).height(el.clientHei
     el.style.cssText =
       'position:absolute;left:0;top:0;line-height:1.2;text-align:center;' +
       (size > 11 ? 'white-space:nowrap;' : 'white-space:normal;max-width:190px;') +
-      'font-family:sans-serif;color:#111;text-shadow:0 0 3px #fff,0 0 3px #fff;' +
+      'font-family:sans-serif;color:#111;' +
+      (size > 11 ? 'text-shadow:0 0 3px #fff,0 0 3px #fff;' : 'text-shadow:none;') +
       `font-size:${size}px;font-weight:${size > 11 ? 700 : 400}`;
     layer.appendChild(el);
     return { n, el, size, w: el.offsetWidth, h: el.offsetHeight, dx: 0, dy: 0 };
@@ -154,6 +155,15 @@ addEventListener('resize', () => Graph.width(el.clientWidth).height(el.clientHei
       n.fz = z * k + (n === root ? 0 : 6 * Math.sin(time * 0.19 + i * 0.7));
     });
 
+    if (root.__threeObj) {
+      const pulse = 0.5 + 0.5 * Math.sin(time * 3.2);
+      root.__threeObj.scale.setScalar(1 + pulse * 0.07);
+      root.__threeObj.traverse(o => {
+        if (!o.material || !o.material.color) return;
+        o.material.color.setHSL(0.16, 1, 0.72 - pulse * 0.2);
+        if (o.material.emissive) o.material.emissive.setHSL(0.16, 1, pulse * 0.28);
+      });
+    }
     const dir = Graph.controls().target.clone().sub(cam.position);
     const distanceRatio = dir.length() / D;
     const s = Math.min(1, Math.max(MIN_SCALE, Math.sqrt(distanceRatio)));
