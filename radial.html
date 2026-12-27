@@ -128,7 +128,7 @@ addEventListener('resize', () => Graph.width(el.clientWidth).height(el.clientHei
     'position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:10;opacity:0';
   holder.appendChild(layer);
   const labels = nodes.map(n => {
-    const size = n === root ? 36 : isTopic.has(n.id) ? 14 : 11;
+    const size = n === root ? 16 : isTopic.has(n.id) ? 14 : 11;
     const el = document.createElement('div');
     el.textContent = name(n);
     el.style.cssText =
