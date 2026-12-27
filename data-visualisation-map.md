@@ -16,3 +16,6 @@
 - Text node phụ không chồng nhau, đọc được.
 - Imagine neuro system: Oliver tâm, node chính neuron lớn, node phụ synapse xòe tứ phía, dây connect, slowly move in/out liên tục.
 - Không che tâm Oliver.
+- Node đa dạng, không tụ thành radial tròn, có thể biến dạng. Giảm bounce khi kéo node.
+- Node có thể floating ra trái hoặc phải.
+- Nhánh con nhỏ tạo thêm nhánh nhỏ như nhánh cây, kết nối nhau khi cùng chủ đề, không ai che overlay lên Oliver tâm.
