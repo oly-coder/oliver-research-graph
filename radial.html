@@ -4,7 +4,7 @@ const topics=['Français','Architecture','AI & Automation','Design','Grammar & S
 const svg=document.getElementById('s');const NS='http://www.w3.org/2000/svg';
 let nodes=[{x:450,y:260,vx:0,vy:0,label:'Oliver',r:9,root:true}];
 topics.forEach((t,i)=>{let a=2*Math.PI*i/topics.length;nodes.push({x:450+150*Math.cos(a),y:260+110*Math.sin(a),vx:0,vy:0,label:t,r:6,parent:0});
-for(let j=0;j<8;j++){let aa=a+(j-3.5)*0.06;nodes.push({x:450+300*Math.cos(aa),y:260+200*Math.sin(aa),vx:0,vy:0,label:'',r:3.5,parent:nodes.length-1});}});
+for(let j=0;j<14;j++){let aa=a+(j-3.5)*0.06;nodes.push({x:450+300*Math.cos(aa),y:260+200*Math.sin(aa),vx:0,vy:0,label:'',r:3.5,parent:nodes.length-1});}});
 let lines=nodes.slice(1).map(n=>{let l=document.createElementNS(NS,'line');l.setAttribute('stroke','#ddd');svg.appendChild(l);return l});
 let els=nodes.map(n=>{let g=document.createElementNS(NS,'g');let c=document.createElementNS(NS,'circle');c.setAttribute('r',n.r);c.setAttribute('fill',n.root?'#111':['#FF6B57','#7AE582','#FFFF99','#8FD3FE','#D6B8FF','#FFB870','#7FE5D9'][nodes.indexOf(n)%7]);c.style.cursor='grab';g.appendChild(c);if(n.label){let tx=document.createElementNS(NS,'text');tx.textContent=n.label;tx.setAttribute('font-size',n.root?15:12);tx.setAttribute('text-anchor','middle');tx.setAttribute('dy',-10);g.appendChild(tx)}svg.appendChild(g);
 let drag=false;c.addEventListener('pointerdown',e=>{drag=true;c.setPointerCapture(e.pointerId)});c.addEventListener('pointermove',e=>{if(drag){let pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;let p=pt.matrixTransform(svg.getScreenCTM().inverse());n.x=p.x;n.y=p.y;n.vx=n.vy=0}});c.addEventListener('pointerup',()=>drag=false);return g});
