@@ -12,3 +12,4 @@
 - Gom sửa 1 lần rồi push GitHub, không lắt nhắt.
 - Tên graph trên repo lấy theo tab: Topics & Research, Tools I use, Skills Heat Map, Personality. Không tự tiện đặt tên.
 - Node tiến xa, lùi lại, tiến xa, lùi lại khỏi tâm, dao động lò xo, không tả thực dây uốn.
+- Slowly move in, slowly move out, không nhún lò xo.

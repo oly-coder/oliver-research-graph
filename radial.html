@@ -12,7 +12,7 @@ svg.addEventListener('wheel',e=>{e.preventDefault();scale=Math.max(.5,Math.min(3
 svg.addEventListener('pointerdown',e=>{if(e.target===svg){panning=true;sx=e.clientX;sy=e.clientY}});
 svg.addEventListener('pointermove',e=>{if(panning){px-=(e.clientX-sx)/scale;py-=(e.clientY-sy)/scale;sx=e.clientX;sy=e.clientY;svg.setAttribute('viewBox',`${450-450/scale+px} ${260-260/scale+py} ${900/scale} ${520/scale}`)}});
 svg.addEventListener('pointerup',()=>panning=false);
-function tick(){nodes.forEach(n=>{if(n.root)return;let osc=Math.sin(Date.now()/900+nodes.indexOf(n))*0.02;n.vx+=(n.x-450)/300*osc;n.vy+=(n.y-260)/300*osc;let p=nodes[n.parent];let dx=n.x-p.x,dy=n.y-p.y;let d=Math.hypot(dx,dy)||1;let target=n.parent===0?220:170;let f=(d-target)*0.01;n.vx-=dx/d*f;n.vy-=dy/d*f;n.vx*=0.99;n.vy*=0.99;n.x+=n.vx;n.y+=n.vy});
+function tick(){nodes.forEach(n=>{if(n.root)return;let osc=Math.sin(Date.now()/4000+nodes.indexOf(n))*0.004;n.vx+=(n.x-450)/300*osc;n.vy+=(n.y-260)/300*osc;let p=nodes[n.parent];let dx=n.x-p.x,dy=n.y-p.y;let d=Math.hypot(dx,dy)||1;let target=n.parent===0?220:170;let f=(d-target)*0.01;n.vx-=dx/d*f;n.vy-=dy/d*f;n.vx*=0.99;n.vy*=0.99;n.x+=n.vx;n.y+=n.vy});
 nodes.slice(1).forEach((n,i)=>{let p=nodes[n.parent];lines[i].setAttribute('x1',p.x);lines[i].setAttribute('y1',p.y);lines[i].setAttribute('x2',n.x);lines[i].setAttribute('y2',n.y)});
 els.forEach((g,i)=>g.setAttribute('transform',`translate(${nodes[i].x},${nodes[i].y})`));requestAnimationFrame(tick)}let rot=0;svg.addEventListener('wheel',e=>{if(e.shiftKey){rot+=e.deltaY>0?5:-5;svg.style.transform=`rotate(${rot}deg)`}});tick();
 </script>
