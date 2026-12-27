@@ -5,6 +5,8 @@
   html,body{margin:0;height:100%;overflow:hidden;font-family:Figtree,system-ui,sans-serif;background:#fff}
   body{display:flex}
   #g{position:relative;flex:1;min-width:0;height:100vh}
+  #g::before{content:'Loading Topics & Research…';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#666;font-size:13px;pointer-events:none}
+  #g.ready::before{display:none}
   #ui{box-sizing:border-box;width:132px;padding:10px 8px;font-size:12px;background:#fff}
   #ui button{width:100%;margin-bottom:12px}
   #ui input{width:100%}
@@ -37,7 +39,10 @@ const Graph = new ForceGraph3D(el)
   .linkDirectionalParticleWidth(3)
   .linkDirectionalParticleSpeed(l => 0.01 * l.weight)
   .linkDirectionalParticleColor(l => l.color)
+  .showNavInfo(false)
   .graphData(data);
+Graph.renderer().setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+addEventListener('resize', () => Graph.width(el.clientWidth).height(el.clientHeight));
 
 const pauseButton = document.getElementById('pause');
 let animationPaused = false;
@@ -58,8 +63,9 @@ document.getElementById('particles').addEventListener('input', e => {
   const R = 160;
   const MIN_SCALE = 0.65;
 
-  Graph.height(Math.round(innerHeight * 0.85));
+  Graph.width(el.clientWidth).height(el.clientHeight);
   const holder = Graph.renderer().domElement.parentElement;
+  holder.style.position = 'relative';
 
   const idOf = v => (typeof v === 'object' ? v.id : v);
   const name = n => String(n.name || n.title || n.label || n.id);
@@ -81,7 +87,7 @@ document.getElementById('particles').addEventListener('input', e => {
     t.kids.push(n);
   });
 
-  const sx = Math.min(2.2, Math.max(1, Graph.width() / Graph.height()));
+  const sx = Math.min(3.4, Math.max(1, Graph.width() / Graph.height()));
   const base = new Map([[root, [0, 0, 0]]]);
   const put = (n, a, r, z) =>
     base.set(n, [Math.cos(a) * r * sx, Math.sin(a) * r, z]);
@@ -95,6 +101,12 @@ document.getElementById('particles').addEventListener('input', e => {
       R * (1.5 + 0.3 * (j % 4)),
       (j % 3 - 1) * 0.4 * R));
     from += span;
+  });
+
+  nodes.forEach(n => {
+    const [x, y, z] = base.get(n);
+    n.x = x; n.y = y; n.z = z;
+    n.fx = x; n.fy = y; n.fz = z;
   });
 
   const cam = Graph.camera();
@@ -147,11 +159,12 @@ document.getElementById('particles').addEventListener('input', e => {
     const el = document.createElement('div');
     el.textContent = name(n);
     el.style.cssText =
-      'position:absolute;left:0;top:0;white-space:nowrap;line-height:1.2;' +
+      'position:absolute;left:0;top:0;line-height:1.2;text-align:center;' +
+      (size > 11 ? 'white-space:nowrap;' : 'white-space:normal;max-width:190px;') +
       'font-family:sans-serif;color:#111;text-shadow:0 0 3px #fff,0 0 3px #fff;' +
       `font-size:${size}px;font-weight:${size > 11 ? 700 : 400}`;
     layer.appendChild(el);
-    return { n, el, size, w: el.offsetWidth, dy: 0 };
+    return { n, el, size, w: el.offsetWidth, h: el.offsetHeight, dx: 0, dy: 0 };
   }).sort((a, b) => b.size - a.size);
 
   (function frame(now = performance.now()) {
@@ -177,19 +190,34 @@ document.getElementById('particles').addEventListener('input', e => {
       L.el.style.visibility = front ? 'visible' : 'hidden';
       if (!front) continue;
       const p = Graph.graph2ScreenCoords(n.x, n.y, n.z);
-      const w = L.w * s, h = L.size * s * 1.2;
-      const x = p.x - w / 2, y = p.y - h - 6;
-      let dy = 0;
-      for (let step = 0; step < 12; step++) {
-        dy = (step % 2 ? 1 : -1) * Math.ceil(step / 2) * h;
-        if (!placed.some(b => x < b.x + b.w && x + w > b.x &&
-          y + dy < b.y + b.h && y + dy + h > b.y)) break;
+      const w = L.w * s, h = L.h * s;
+      const anchor = p.x < Graph.width() * 0.38 ? -w - 8 :
+        p.x > Graph.width() * 0.62 ? 8 : -w / 2;
+      const y = p.y - h / 2;
+      let best = null;
+      for (const dx of [anchor, -w / 2, anchor < 0 ? 8 : -w - 8]) {
+        for (let step = 0; step < 25; step++) {
+          const dy = (step % 2 ? 1 : -1) * Math.ceil(step / 2) * (h + 2);
+          const x = Math.max(2, Math.min(Graph.width() - w - 2, p.x + dx));
+          const yy = Math.max(2, Math.min(Graph.height() - h - 2, y + dy));
+          let overlap = 0;
+          for (const b of placed) {
+            const ox = Math.min(x + w, b.x + b.w) - Math.max(x, b.x);
+            const oy = Math.min(yy + h, b.y + b.h) - Math.max(yy, b.y);
+            if (ox > 0 && oy > 0) overlap += ox * oy;
+          }
+          if (!best || overlap < best.overlap) best = { x, y: yy, overlap };
+          if (overlap === 0) break;
+        }
+        if (best.overlap === 0) break;
       }
-      placed.push({ x, y: y + dy, w, h });
-      L.dy += (dy - L.dy) * 0.2;
+      placed.push({ x: best.x, y: best.y, w, h });
+      L.dx += (best.x - p.x - L.dx) * 0.35;
+      L.dy += (best.y - y - L.dy) * 0.35;
       L.el.style.fontSize = `${L.size * s}px`;
-      L.el.style.transform = `translate(${x}px, ${y + L.dy}px)`;
+      L.el.style.transform = `translate(${p.x + L.dx}px, ${y + L.dy}px)`;
     }
+    el.classList.add('ready');
     requestAnimationFrame(frame);
   })();
 })();

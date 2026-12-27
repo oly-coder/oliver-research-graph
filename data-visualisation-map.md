@@ -23,3 +23,4 @@
 - 3D graph không cần body shade 3D, cần text label.
 
 - Topics & Research chỉ dùng một hệ label HTML overlay trong init; xóa CSS2D/nodeThreeObject và radial/center force cũ để tránh nhập nhằn. VIEW=null, bấm C để copy camera view, sau đó thay chuỗi đã copy vào VIEW.
+- Iframe Topics & Research: graph dùng toàn bộ chiều cao iframe, ẩn nav info mặc định, có loading ở giữa, node được đặt vị trí ngay khi load, label phụ wrap tối đa 190px và neo ra phía ngoài để giảm chồng chữ.
