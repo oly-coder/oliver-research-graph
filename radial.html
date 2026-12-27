@@ -92,7 +92,7 @@ addEventListener('resize', () => Graph.width(el.clientWidth).height(el.clientHei
     x: Math.max(b.x, Math.abs(x)), y: Math.max(b.y, Math.abs(y))
   }), { x: 0, y: 0 });
   const aspect = Graph.width() / Graph.height();
-  const D = Math.max(bounds.y, bounds.x / aspect) * 1.18 /
+  const D = Math.max(bounds.y, bounds.x / aspect) * 0.843 /
     Math.tan(cam.fov * Math.PI / 360);
   Graph.cameraPosition({ x: 0, y: 0, z: D }, { x: 0, y: 0, z: 0 }, 0);
 
