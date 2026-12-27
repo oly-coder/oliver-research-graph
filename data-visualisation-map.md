@@ -20,3 +20,4 @@
 - Node có thể floating ra trái hoặc phải.
 - Nhánh con nhỏ tạo thêm nhánh nhỏ như nhánh cây, kết nối nhau khi cùng chủ đề, không ai che overlay lên Oliver tâm.
 - Node Oliver always front, không được che.
+- 3D graph không cần body shade 3D, cần text label.
