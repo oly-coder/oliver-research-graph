@@ -1,0 +1,26 @@
+id,label,domain,mentions,notes
+urbanism,Urbanism,Urbanism,44,Urban research index|City as a system|Planning notes 2026
+wayfinding,Wayfinding,Urbanism,38,3D wayfinding maps|Signage and cognition|Metro navigation study
+public-space,Public Space,Urbanism,31,Squares and plazas|Public life observations
+walkability,Walkability,Urbanism,24,Walking audits|Pedestrian comfort
+transit,Transit,Urbanism,21,MRT network notes|Bus interchange study
+placemaking,Placemaking,Urbanism,16,Community spaces|Temporary interventions
+housing,Housing,Urbanism,12,HDB and social housing|Density notes
+history,History,History,41,History reading log|Olympiad revision notes
+colonial-saigon,Colonial Saigon,History,27,Saigon under French rule|Street names of old Saigon
+memory,Memory,History,22,Collective memory|Monuments and forgetting
+heritage,Heritage,History,18,Heritage conservation|Shophouse surveys
+archives,Archives,History,11,Archive visits|Primary sources
+migration,Migration,History,9,Migration stories|Diaspora notes
+design,Design,Design,48,Design portfolio notes|LASALLE diploma reflection
+typography,Typography,Design,30,Type specimens|Vietnamese diacritics in type
+branding,Branding,Design,25,Brand identity projects|Logo systems
+editorial-design,Editorial Design,Design,19,Magazine layouts|Grid systems
+information-design,Information Design,Design,28,Diagrams and maps|Data storytelling
+print,Print,Design,14,Print production|Paper and finishing
+technology,Technology,Technology,6,Tech and society notes
+data-visualization,Data Visualization,Technology,33,Graph experiments|Chart critique
+mapping,Mapping,Technology,26,Map projections|Cartography notes
+gis,GIS,Technology,13,GIS basics|Spatial data
+interactive-media,Interactive Media,Technology,17,Web experiments|Three.js sketches
+digital-archives,Digital Archives,Technology,3,Digitised collections|Metadata notes

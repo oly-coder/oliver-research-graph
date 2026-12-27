@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Oliver's Research Graph</title>
+<meta name="description" content="Interactive knowledge graph of keywords and topics in Oliver Huynh's research.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<style>
+  :root {
+    --bg: #ffffff;
+    --ink: #1c2428;
+    --muted: #6b7780;
+    --line: #e6eaec;
+    --accent: #006080;
+    --panel: rgba(255,255,255,0.94);
+    --shadow: 0 8px 28px rgba(16, 36, 44, 0.08);
+    --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font-family: var(--font); overflow: hidden; }
+  canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; }
+  canvas.dragging { cursor: grabbing; }
+  header {
+    position: fixed; top: 18px; left: 20px; z-index: 4; pointer-events: none;
+  }
+  header h1 { margin: 0; font-size: 15px; font-weight: 600; letter-spacing: -0.01em; color: var(--accent); }
+  header p { margin: 4px 0 0; font-size: 12px; color: var(--muted); }
+  .panel {
+    position: fixed; top: 16px; right: 16px; z-index: 5; width: 260px;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+    box-shadow: var(--shadow); backdrop-filter: blur(8px);
+    max-height: calc(100vh - 32px); overflow: auto;
+  }
+  .panel-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 12px; border-bottom: 1px solid var(--line);
+  }
+  .panel-head span { font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+  .icon-btn {
+    border: 0; background: transparent; color: var(--ink); cursor: pointer;
+    width: 28px; height: 28px; border-radius: 6px; font-size: 16px; line-height: 1;
+  }
+  .icon-btn:hover { background: #f2f5f6; }
+  .panel-body { padding: 12px; display: grid; gap: 12px; }
+  .panel.collapsed .panel-body { display: none; }
+  .panel.collapsed { width: auto; }
+  label.field { display: grid; gap: 6px; font-size: 12px; color: var(--muted); }
+  input[type="search"] {
+    width: 100%; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px;
+    font: inherit; font-size: 13px; color: var(--ink); outline: none; background: #fff;
+  }
+  input[type="search"]:focus { border-color: var(--accent); }
+  .pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pill {
+    border: 1px solid var(--line); background: #fff; border-radius: 999px;
+    padding: 4px 9px; font: inherit; font-size: 12px; cursor: pointer; color: var(--ink);
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .pill .dot { width: 8px; height: 8px; border-radius: 50%; }
+  .pill.off { opacity: 0.42; text-decoration: line-through; }
+  .toggle { display: flex; align-items: center; justify-content: space-between; font-size: 13px; gap: 8px; }
+  input[type="range"] { width: 100%; accent-color: var(--accent); }
+  .slider-val { float: right; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .btn {
+    border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 8px 10px;
+    font: inherit; font-size: 13px; cursor: pointer; color: var(--accent); font-weight: 500;
+  }
+  .btn:hover { border-color: var(--accent); }
+  .drawer {
+    position: fixed; left: 16px; bottom: 16px; z-index: 5; width: min(340px, calc(100vw - 32px));
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+    box-shadow: var(--shadow); padding: 14px 14px 12px; display: none;
+    max-height: min(62vh, 520px); overflow: auto;
+  }
+  .drawer.open { display: block; }
+  .drawer h2 { margin: 0 28px 8px 0; font-size: 18px; font-weight: 600; letter-spacing: -0.02em; }
+  .badge {
+    display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: 0.02em;
+    padding: 2px 8px; border-radius: 999px; color: #fff;
+  }
+  .meta { margin: 8px 0 10px; font-size: 13px; color: var(--muted); }
+  .drawer h3 { margin: 12px 0 6px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 600; }
+  .drawer ul { list-style: none; margin: 0; padding: 0; }
+  .drawer li { font-size: 13px; padding: 3px 0; }
+  .drawer button.linkish {
+    border: 0; background: none; padding: 0; font: inherit; color: var(--accent); cursor: pointer; text-align: left;
+  }
+  .drawer button.linkish:hover { text-decoration: underline; }
+  .close-drawer { position: absolute; top: 8px; right: 8px; }
+  .tooltip {
+    position: fixed; z-index: 6; pointer-events: none; display: none;
+    background: #12343d; color: #fff; font-size: 12px; padding: 5px 8px; border-radius: 6px;
+    transform: translate(12px, 14px); white-space: nowrap;
+  }
+  .error {
+    position: fixed; inset: 0; display: none; place-items: center; z-index: 8; background: #fff;
+    font-size: 14px; color: var(--muted); padding: 24px; text-align: center;
+  }
+  @media (max-width: 720px) {
+    header { top: 12px; left: 14px; }
+    .panel { top: 12px; right: 12px; width: min(260px, calc(100vw - 24px)); }
+    .drawer { left: 12px; bottom: 12px; }
+  }
+</style>
+</head>
+<body>
+<canvas id="graph" aria-label="Research knowledge graph"></canvas>
+<header>
+  <h1>Oliver's Research Graph</h1>
+  <p id="counters">Loading…</p>
+</header>
+
+<aside class="panel" id="panel">
+  <div class="panel-head">
+    <span>Graph</span>
+    <button class="icon-btn" id="panelToggle" type="button" aria-label="Toggle controls">–</button>
+  </div>
+  <div class="panel-body">
+    <label class="field">Search
+      <input id="search" type="search" placeholder="Find a keyword" autocomplete="off">
+    </label>
+    <div class="field">Domains
+      <div class="pills" id="domains"></div>
+    </div>
+    <label class="toggle">Show orphan nodes
+      <input id="orphans" type="checkbox" checked>
+    </label>
+    <label class="field">Text fade threshold <span class="slider-val" id="fadeVal">0.7</span>
+      <input id="fade" type="range" min="0.2" max="3" step="0.05" value="0.7">
+    </label>
+    <label class="field">Node size <span class="slider-val" id="sizeVal">1.0</span>
+      <input id="nodeSize" type="range" min="0.5" max="2.2" step="0.05" value="1">
+    </label>
+    <label class="field">Link thickness <span class="slider-val" id="linkVal">1.0</span>
+      <input id="linkThick" type="range" min="0.3" max="3" step="0.05" value="1">
+    </label>
+    <label class="field">Repel force <span class="slider-val" id="repelVal">320</span>
+      <input id="repel" type="range" min="40" max="600" step="10" value="320">
+    </label>
+    <button class="btn" id="fit" type="button">Fit to view</button>
+  </div>
+</aside>
+
+<aside class="drawer" id="drawer" aria-live="polite">
+  <button class="icon-btn close-drawer" id="closeDrawer" type="button" aria-label="Close details">×</button>
+  <div id="drawerBody"></div>
+</aside>
+<div class="tooltip" id="tooltip"></div>
+<div class="error" id="error"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  const ACCENT = "#006080";
+  const DOMAIN_COLORS = {
+    Urbanism: "#006080",
+    History: "#8a5a2b",
+    Design: "#3d6b4f",
+    Technology: "#4d5d8a",
+    "Cross-domain": "#9aa3a8"
+  };
+  const FALLBACK = ["#006080", "#8a5a2b", "#3d6b4f", "#4d5d8a", "#7a4e6d", "#2f6f73", "#6d5a3a"];
+
+  const canvas = document.getElementById("graph");
+  const ctx = canvas.getContext("2d");
+  const tooltip = document.getElementById("tooltip");
+  const drawer = document.getElementById("drawer");
+  const drawerBody = document.getElementById("drawerBody");
+  const counters = document.getElementById("counters");
+  const panel = document.getElementById("panel");
+  const errorBox = document.getElementById("error");
+
+  const state = {
+    nodes: [],
+    links: [],
+    byId: new Map(),
+    neighbors: new Map(),
+    hiddenDomains: new Set(),
+    showOrphans: true,
+    query: "",
+    hover: null,
+    selected: null,
+    fade: 0.7,
+    sizeMul: 1,
+    linkMul: 1,
+    repel: 320,
+    transform: d3.zoomIdentity,
+    width: 0,
+    height: 0,
+    dpr: 1
+  };
+
+  let simulation = null;
+  let radiusScale = d3.scaleSqrt().domain([1, 10]).range([5, 18]);
+
+  function colorFor(domain) {
+    if (DOMAIN_COLORS[domain]) return DOMAIN_COLORS[domain];
+    let h = 0;
+    const s = String(domain || "");
+    for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+    return FALLBACK[h % FALLBACK.length];
+  }
+
+  function resize() {
+    state.dpr = Math.max(1, window.devicePixelRatio || 1);
+    state.width = window.innerWidth;
+    state.height = window.innerHeight;
+    canvas.width = Math.round(state.width * state.dpr);
+    canvas.height = Math.round(state.height * state.dpr);
+    canvas.style.width = state.width + "px";
+    canvas.style.height = state.height + "px";
+    draw();
+  }
+
+  function degreeOf(id) {
+    const set = state.neighbors.get(id);
+    return set ? set.size : 0;
+  }
+
+  function nodeVisible(n) {
+    if (state.hiddenDomains.has(n.domain)) return false;
+    if (!state.showOrphans && degreeOf(n.id) === 0) return false;
+    return true;
+  }
+
+  function linkVisible(l) {
+    const s = typeof l.source === "object" ? l.source : state.byId.get(l.source);
+    const t = typeof l.target === "object" ? l.target : state.byId.get(l.target);
+    return s && t && nodeVisible(s) && nodeVisible(t);
+  }
+
+  function matchesQuery(n) {
+    if (!state.query) return true;
+    const q = state.query;
+    return n.label.toLowerCase().includes(q) || n.id.toLowerCase().includes(q) || String(n.domain).toLowerCase().includes(q);
+  }
+
+  function updateCounters() {
+    const vis = state.nodes.filter(nodeVisible);
+    const mentions = vis.reduce((sum, n) => sum + n.mentions, 0);
+    counters.textContent = vis.length + " keywords · " + mentions + " mentions";
+  }
+
+  function radiusOf(n) {
+    return radiusScale(n.mentions) * state.sizeMul;
+  }
+
+  function drawDots() {
+    const t = state.transform;
+    const step = 28;
+    const left = (-t.x) / t.k;
+    const top = (-t.y) / t.k;
+    const right = (state.width - t.x) / t.k;
+    const bottom = (state.height - t.y) / t.k;
+    const x0 = Math.floor(left / step) * step;
+    const y0 = Math.floor(top / step) * step;
+    ctx.fillStyle = "#e7ecee";
+    const r = Math.max(0.6, 0.9 / Math.sqrt(t.k));
+    for (let x = x0; x <= right; x += step) {
+      for (let y = y0; y <= bottom; y += step) {
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+  }
+
+  function highlightSet() {
+    const focus = state.hover || null;
+    if (!focus) return null;
+    const set = new Set([focus.id]);
+    const nb = state.neighbors.get(focus.id);
+    if (nb) nb.forEach((id) => set.add(id));
+    return set;
+  }
+
+  function draw() {
+    if (!ctx) return;
+    ctx.setTransform(state.dpr, 0, 0, state.dpr, 0, 0);
+    ctx.clearRect(0, 0, state.width, state.height);
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, state.width, state.height);
+
+    const t = state.transform;
+    ctx.save();
+    ctx.translate(t.x, t.y);
+    ctx.scale(t.k, t.k);
+    drawDots();
+
+    const hi = highlightSet();
+    const maxW = d3.max(state.links, (l) => l.weight) || 1;
+
+    for (const l of state.links) {
+      if (!linkVisible(l)) continue;
+      const s = l.source;
+      const e = l.target;
+      let alpha = 0.55;
+      if (hi) alpha = hi.has(s.id) && hi.has(e.id) && (s.id === state.hover.id || e.id === state.hover.id) ? 0.9 : 0.08;
+      if (state.query && !(matchesQuery(s) || matchesQuery(e))) alpha *= 0.25;
+      const wNorm = 0.6 + 1.8 * (l.weight / maxW);
+      ctx.beginPath();
+      ctx.moveTo(s.x, s.y);
+      ctx.lineTo(e.x, e.y);
+      ctx.strokeStyle = l.domain === "Cross-domain" ? "rgba(150,160,166," + alpha + ")" : "rgba(168,176,180," + alpha + ")";
+      ctx.lineWidth = (wNorm * state.linkMul) / Math.sqrt(t.k);
+      if (l.domain === "Cross-domain") ctx.setLineDash([4 / t.k, 3 / t.k]);
+      else ctx.setLineDash([]);
+      ctx.stroke();
+    }
+    ctx.setLineDash([]);
+
+    const showLabels = t.k >= state.fade;
+    for (const n of state.nodes) {
+      if (!nodeVisible(n)) continue;
+      let alpha = 1;
+      if (hi && !hi.has(n.id)) alpha = 0.14;
+      if (state.query && !matchesQuery(n)) alpha = Math.min(alpha, 0.16);
+      const r = radiusOf(n);
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, r, 0, Math.PI * 2);
+      ctx.fillStyle = colorFor(n.domain);
+      ctx.globalAlpha = alpha;
+      ctx.fill();
+      if (state.selected && state.selected.id === n.id) {
+        ctx.lineWidth = 2 / t.k;
+        ctx.strokeStyle = "#10242c";
+        ctx.stroke();
+      }
+      const labelOn = showLabels || (state.hover && (state.hover.id === n.id || (hi && hi.has(n.id)))) || (state.query && matchesQuery(n));
+      if (labelOn) {
+        const fadeIn = showLabels ? Math.min(1, (t.k - state.fade) / 0.35 + 0.35) : 1;
+        ctx.globalAlpha = alpha * Math.max(0.35, Math.min(1, fadeIn));
+        ctx.fillStyle = "#243036";
+        ctx.font = (11 / Math.sqrt(Math.max(t.k, 0.6))) + "px Inter, system-ui, sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "top";
+        ctx.fillText(n.label, n.x, n.y + r + 3 / t.k);
+      }
+      ctx.globalAlpha = 1;
+    }
+    ctx.restore();
+  }
+
+  function screenToWorld(px, py) {
+    const t = state.transform;
+    return [(px - t.x) / t.k, (py - t.y) / t.k];
+  }
+
+  function nodeAt(px, py) {
+    const [x, y] = screenToWorld(px, py);
+    let best = null;
+    let bestD = Infinity;
+    for (const n of state.nodes) {
+      if (!nodeVisible(n)) continue;
+      const dx = n.x - x;
+      const dy = n.y - y;
+      const r = radiusOf(n) + 4 / state.transform.k;
+      const d = dx * dx + dy * dy;
+      if (d <= r * r && d < bestD) {
+        best = n;
+        bestD = d;
+      }
+    }
+    return best;
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+
+  function openDrawer(n) {
+    state.selected = n;
+    const nb = Array.from(state.neighbors.get(n.id) || [])
+      .map((id) => state.byId.get(id))
+      .filter(Boolean)
+      .sort((a, b) => b.mentions - a.mentions);
+    const notes = n.notes || [];
+    drawerBody.innerHTML =
+      "<h2>" + escapeHtml(n.label) + "</h2>" +
+      '<span class="badge" style="background:' + colorFor(n.domain) + '">' + escapeHtml(n.domain) + "</span>" +
+      '<p class="meta">' + n.mentions + " mentions</p>" +
+      "<h3>Connected keywords</h3>" +
+      (nb.length
+        ? "<ul>" + nb.map((m) => '<li><button type="button" class="linkish" data-id="' + escapeHtml(m.id) + '">' + escapeHtml(m.label) + "</button></li>").join("") + "</ul>"
+        : '<p class="meta">No connections</p>') +
+      "<h3>Related notes</h3>" +
+      (notes.length
+        ? "<ul>" + notes.map((t) => "<li>" + escapeHtml(t) + "</li>").join("") + "</ul>"
+        : '<p class="meta">No notes listed</p>');
+    drawer.classList.add("open");
+    drawerBody.querySelectorAll("button.linkish").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = state.byId.get(btn.getAttribute("data-id"));
+        if (target) focusNode(target, true);
+      });
+    });
+    draw();
+  }
+
+  function closeDrawer() {
+    state.selected = null;
+    drawer.classList.remove("open");
+    draw();
+  }
+
+  function focusNode(n, open) {
+    const k = Math.max(state.transform.k, 1.35);
+    const x = state.width / 2 - n.x * k;
+    const y = state.height / 2 - n.y * k;
+    d3.select(canvas).transition().duration(550).call(zoom.transform, d3.zoomIdentity.translate(x, y).scale(k));
+    if (open) openDrawer(n);
+  }
+
+  function fitView() {
+    const vis = state.nodes.filter(nodeVisible);
+    if (!vis.length) return;
+    const xs = vis.map((n) => n.x);
+    const ys = vis.map((n) => n.y);
+    const minX = Math.min.apply(null, xs);
+    const maxX = Math.max.apply(null, xs);
+    const minY = Math.min.apply(null, ys);
+    const maxY = Math.max.apply(null, ys);
+    const pad = 80;
+    const bw = Math.max(40, maxX - minX);
+    const bh = Math.max(40, maxY - minY);
+    const k = Math.min(2.2, Math.max(0.25, Math.min((state.width - pad * 2) / bw, (state.height - pad * 2) / bh)));
+    const cx = (minX + maxX) / 2;
+    const cy = (minY + maxY) / 2;
+    const tx = state.width / 2 - cx * k;
+    const ty = state.height / 2 - cy * k;
+    d3.select(canvas).transition().duration(500).call(zoom.transform, d3.zoomIdentity.translate(tx, ty).scale(k));
+  }
+
+  const zoom = d3.zoom()
+    .scaleExtent([0.2, 6])
+    .filter((event) => {
+      if (event.type === "wheel") return true;
+      if (event.button) return false;
+      const p = d3.pointer(event, canvas);
+      return !nodeAt(p[0], p[1]);
+    })
+    .on("zoom", (event) => {
+      state.transform = event.transform;
+      draw();
+    });
+
+  d3.select(canvas).call(zoom).on("dblclick.zoom", null);
+
+  let dragNode = null;
+  let dragMoved = false;
+  let pointerDown = null;
+
+  canvas.addEventListener("pointerdown", (event) => {
+    const rect = canvas.getBoundingClientRect();
+    const px = event.clientX - rect.left;
+    const py = event.clientY - rect.top;
+    const n = nodeAt(px, py);
+    pointerDown = { x: px, y: py, node: n, t: Date.now() };
+    dragMoved = false;
+    if (n) {
+      dragNode = n;
+      n.fx = n.x;
+      n.fy = n.y;
+      canvas.classList.add("dragging");
+      canvas.setPointerCapture(event.pointerId);
+      if (simulation) simulation.alphaTarget(0.25).restart();
+    }
+  });
+
+  canvas.addEventListener("pointermove", (event) => {
+    const rect = canvas.getBoundingClientRect();
+    const px = event.clientX - rect.left;
+    const py = event.clientY - rect.top;
+    if (dragNode) {
+      if (pointerDown && Math.hypot(px - pointerDown.x, py - pointerDown.y) > 3) dragMoved = true;
+      const [x, y] = screenToWorld(px, py);
+      dragNode.fx = x;
+      dragNode.fy = y;
+      draw();
+      return;
+    }
+    const n = nodeAt(px, py);
+    if (n !== state.hover) {
+      state.hover = n;
+      draw();
+    }
+    if (n) {
+      tooltip.style.display = "block";
+      tooltip.style.left = event.clientX + "px";
+      tooltip.style.top = event.clientY + "px";
+      tooltip.textContent = n.label + " · " + n.mentions;
+      canvas.style.cursor = "pointer";
+    } else {
+      tooltip.style.display = "none";
+      canvas.style.cursor = "grab";
+    }
+  });
+
+  function endPointer(event) {
+    const rect = canvas.getBoundingClientRect();
+    const px = event.clientX - rect.left;
+    const py = event.clientY - rect.top;
+    if (dragNode) {
+      dragNode.fx = null;
+      dragNode.fy = null;
+      if (simulation) simulation.alphaTarget(0);
+      canvas.classList.remove("dragging");
+      if (!dragMoved && pointerDown && pointerDown.node === dragNode) openDrawer(dragNode);
+      dragNode = null;
+    } else if (pointerDown && !pointerDown.node) {
+      const moved = Math.hypot(px - pointerDown.x, py - pointerDown.y) > 4;
+      if (!moved) closeDrawer();
+    }
+    pointerDown = null;
+  }
+
+  canvas.addEventListener("pointerup", endPointer);
+  canvas.addEventListener("pointercancel", () => {
+    if (dragNode) {
+      dragNode.fx = null;
+      dragNode.fy = null;
+      if (simulation) simulation.alphaTarget(0);
+      dragNode = null;
+    }
+    canvas.classList.remove("dragging");
+  });
+  canvas.addEventListener("pointerleave", () => {
+    if (!dragNode) {
+      state.hover = null;
+      tooltip.style.display = "none";
+      draw();
+    }
+  });
+
+  function applyForces() {
+    if (!simulation) return;
+    simulation.force("charge", d3.forceManyBody().strength(-state.repel));
+    simulation.alpha(0.6).restart();
+  }
+
+  function buildSimulation() {
+    simulation = d3.forceSimulation(state.nodes)
+      .force("link", d3.forceLink(state.links).id((d) => d.id).distance((l) => 110 + 24 / Math.max(1, l.weight)).strength(0.35))
+      .force("charge", d3.forceManyBody().strength(-state.repel))
+      .force("center", d3.forceCenter(state.width / 2, state.height / 2))
+      .force("collide", d3.forceCollide().radius((d) => radiusOf(d) + 8))
+      .force("x", d3.forceX(state.width / 2).strength(0.015))
+      .force("y", d3.forceY(state.height / 2).strength(0.015))
+      .on("tick", draw);
+  }
+
+  function renderDomainPills() {
+    const domains = Array.from(new Set(state.nodes.map((n) => n.domain))).sort();
+    const box = document.getElementById("domains");
+    box.innerHTML = "";
+    domains.forEach((d) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "pill";
+      b.innerHTML = '<span class="dot" style="background:' + colorFor(d) + '"></span>' + escapeHtml(d);
+      b.addEventListener("click", () => {
+        if (state.hiddenDomains.has(d)) state.hiddenDomains.delete(d);
+        else state.hiddenDomains.add(d);
+        b.classList.toggle("off", state.hiddenDomains.has(d));
+        updateCounters();
+        draw();
+      });
+      box.appendChild(b);
+    });
+  }
+
+  function bindControls() {
+    const mobile = window.matchMedia("(max-width: 720px)").matches;
+    if (mobile) panel.classList.add("collapsed");
+    const toggle = document.getElementById("panelToggle");
+    const syncToggle = () => { toggle.textContent = panel.classList.contains("collapsed") ? "+" : "–"; };
+    syncToggle();
+    toggle.addEventListener("click", () => {
+      panel.classList.toggle("collapsed");
+      syncToggle();
+    });
+
+    document.getElementById("search").addEventListener("input", (e) => {
+      state.query = e.target.value.trim().toLowerCase();
+      draw();
+    });
+    document.getElementById("search").addEventListener("keydown", (e) => {
+      if (e.key !== "Enter" || !state.query) return;
+      const hit = state.nodes.find((n) => nodeVisible(n) && matchesQuery(n));
+      if (hit) focusNode(hit, true);
+    });
+    document.getElementById("orphans").addEventListener("change", (e) => {
+      state.showOrphans = e.target.checked;
+      updateCounters();
+      draw();
+    });
+    const bindSlider = (id, valId, fmt, apply) => {
+      const el = document.getElementById(id);
+      const lab = document.getElementById(valId);
+      el.addEventListener("input", () => {
+        apply(Number(el.value));
+        lab.textContent = fmt(Number(el.value));
+        draw();
+      });
+    };
+    bindSlider("fade", "fadeVal", (v) => v.toFixed(2), (v) => { state.fade = v; });
+    bindSlider("nodeSize", "sizeVal", (v) => v.toFixed(1), (v) => { state.sizeMul = v; });
+    bindSlider("linkThick", "linkVal", (v) => v.toFixed(1), (v) => { state.linkMul = v; });
+    bindSlider("repel", "repelVal", (v) => String(Math.round(v)), (v) => { state.repel = v; applyForces(); });
+    document.getElementById("fit").addEventListener("click", fitView);
+    document.getElementById("closeDrawer").addEventListener("click", closeDrawer);
+  }
+
+  async function load() {
+    const opts = { cache: "no-store" };
+    const [nodesRaw, edgesRaw] = await Promise.all([
+      d3.csv("./data/nodes.csv", opts),
+      d3.csv("./data/edges.csv", opts)
+    ]);
+    state.nodes = nodesRaw.map((r) => ({
+      id: String(r.id || "").trim(),
+      label: String(r.label || r.id || "").trim(),
+      domain: String(r.domain || "General").trim(),
+      mentions: Math.max(1, Number(r.mentions) || 1),
+      notes: String(r.notes || "").split("|").map((s) => s.trim()).filter(Boolean)
+    })).filter((n) => n.id);
+
+    state.byId = new Map(state.nodes.map((n) => [n.id, n]));
+    state.neighbors = new Map(state.nodes.map((n) => [n.id, new Set()]));
+
+    state.links = edgesRaw.map((r) => ({
+      source: String(r.source || "").trim(),
+      target: String(r.target || "").trim(),
+      domain: String(r.domain || "").trim(),
+      weight: Math.max(1, Number(r.weight) || 1)
+    })).filter((l) => state.byId.has(l.source) && state.byId.has(l.target) && l.source !== l.target);
+
+    state.links.forEach((l) => {
+      state.neighbors.get(l.source).add(l.target);
+      state.neighbors.get(l.target).add(l.source);
+    });
+
+    const ext = d3.extent(state.nodes, (n) => n.mentions);
+    radiusScale = d3.scaleSqrt().domain([ext[0] || 1, ext[1] || 10]).range([5, 20]);
+
+    renderDomainPills();
+    updateCounters();
+    buildSimulation();
+    simulation.on("end", () => fitView());
+  }
+
+  window.addEventListener("resize", resize);
+  bindControls();
+  resize();
+  load().catch((err) => {
+    errorBox.style.display = "grid";
+    errorBox.textContent = "Could not load graph data. Serve this folder over HTTP so ./data/nodes.csv and ./data/edges.csv can be fetched.";
+    console.error(err);
+  });
+})();
+</script>
+</body>
+</html>
