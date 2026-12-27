@@ -14,3 +14,5 @@
 - Node tiến xa, lùi lại, tiến xa, lùi lại khỏi tâm, dao động dao động chậm, không tả thực dây uốn.
 - Slowly move in, slowly move out, không nhún dao động chậm.
 - Text node phụ không chồng nhau, đọc được.
+- Imagine neuro system: Oliver tâm, node chính neuron lớn, node phụ synapse xòe tứ phía, dây connect, slowly move in/out liên tục.
+- Không che tâm Oliver.
