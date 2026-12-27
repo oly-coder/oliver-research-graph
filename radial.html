@@ -92,7 +92,7 @@ addEventListener('resize', () => Graph.width(el.clientWidth).height(el.clientHei
     x: Math.max(b.x, Math.abs(x)), y: Math.max(b.y, Math.abs(y))
   }), { x: 0, y: 0 });
   const aspect = Graph.width() / Graph.height();
-  const D = Math.max(bounds.y, bounds.x / aspect) * 0.843 /
+  const D = Math.max(bounds.y, bounds.x / aspect) * 0.562 /
     Math.tan(cam.fov * Math.PI / 360);
   Graph.cameraPosition({ x: 0, y: 0, z: D }, { x: 0, y: 0, z: 0 }, 0);
 
@@ -171,7 +171,7 @@ addEventListener('resize', () => Graph.width(el.clientWidth).height(el.clientHei
     const dir = Graph.controls().target.clone().sub(cam.position);
     const distanceRatio = dir.length() / D;
     const s = Math.min(1, Math.max(MIN_SCALE, Math.sqrt(distanceRatio)));
-    layer.style.opacity = Math.max(0, Math.min(1, (1 - distanceRatio) / 0.55));
+    layer.style.opacity = Math.max(0, Math.min(1, (1 - distanceRatio) / 0.34));
     const placed = [];
     for (const L of labels) {
       const n = L.n;
