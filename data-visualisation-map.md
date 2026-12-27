@@ -10,3 +10,4 @@
 - Màu theo UI: Research #FF6B57, Projects #7AE582, Writings #FFFF99, Journal #8FD3FE, Résumé #D6B8FF, Photographie #FFB870, Videographie #7FE5D9.
 - Personality tab cuối, neuron reference, connected dots fluid, zoom pan interactive.
 - Gom sửa 1 lần rồi push GitHub, không lắt nhắt.
+- Tên graph trên repo lấy theo tab: Topics & Research, Tools I use, Skills Heat Map, Personality. Không tự tiện đặt tên.
