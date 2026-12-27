@@ -24,3 +24,4 @@
 
 - Topics & Research chỉ dùng một hệ label HTML overlay trong init; xóa CSS2D/nodeThreeObject và radial/center force cũ để tránh nhập nhằn. VIEW=null, bấm C để copy camera view, sau đó thay chuỗi đã copy vào VIEW.
 - Iframe Topics & Research: graph dùng toàn bộ chiều cao iframe, ẩn nav info mặc định, có loading ở giữa, node được đặt vị trí ngay khi load, label phụ wrap tối đa 190px và neo ra phía ngoài để giảm chồng chữ.
+- Topics & Research bản 27/12/2026 tối: Oliver node vàng #FFFF99, chữ Oliver đen bold tối thiểu 28px nằm giữa node và luôn ở trước; bỏ toàn bộ panel Pause/Drift/Radius/Particles; graph lấp đầy iframe, frame desktop cao 1000px; label chính 14px bold, label phụ 11px wrap khoảng 170px, tính collision hộp label 2D trước frame đầu, không ép label ngoài màn hình quay vào khung; hạt chậm 0.002 + 0.001 × weight; node kéo thả tự quay về vị trí mượt.
