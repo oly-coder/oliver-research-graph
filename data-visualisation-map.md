@@ -19,3 +19,4 @@
 - Node đa dạng, không tụ thành radial tròn, có thể biến dạng. Giảm bounce khi kéo node.
 - Node có thể floating ra trái hoặc phải.
 - Nhánh con nhỏ tạo thêm nhánh nhỏ như nhánh cây, kết nối nhau khi cùng chủ đề, không ai che overlay lên Oliver tâm.
+- Node Oliver always front, không được che.
